@@ -306,6 +306,27 @@ Record date, app version, device, screenshots and observed steps. Public website
 
 Visitors to temples across India who want to understand a temple's significance often have to piece together information from fragmented sources. The information may be difficult to navigate, inconsistent in depth or unavailable in the visitor's preferred language. The gap is especially visible for first-time visitors and people who want to understand more than basic directions or devotional services.
 
+### Two connected problem patterns from real travel contexts
+
+The discovery problem has at least two forms. Both should be investigated; neither should be treated as validated market-wide evidence yet.
+
+**Pattern A — The destination is known, but its significance is not understood.** A visitor may travel to a temple such as Mantralaya without knowing the story and spiritual significance of Sri Raghavendra Swamy, the Moola Brindavana, the Matha's tradition and the place's cultural context. The hypothesis that visitors from other regions (including North India) have lower prior awareness must be tested through interviews and visitor research, not assumed as a fact.
+
+**Pattern B — The famous destination is known, but connected sacred places are missed.** A visitor may plan a Hampi trip around its famous heritage monuments and remain unaware of important sacred places in the wider Hampi–Anegundi region, such as Navabrindavana, Yantrodharaka Hanuman Temple and Anjanadri Hill. These places have distinct histories, traditions and visitor contexts. Karnataka and Koppal tourism sources describe Anjanadri as traditionally believed to be Hanuman's birthplace; other traditions and sources identify different sacred geographies, so the product must attribute the belief rather than present a contested religious tradition as universally settled fact. Karnataka Tourism describes Yantrodharaka as a Hanuman shrine near Virupaksha Temple, with its own tradition associated with Sri Vyasaraja.
+
+**Product implication:** The experience should explain both the temple/place itself and, where historically, geographically and culturally relevant, its connections to nearby or associated sacred places. This is contextual storytelling—not a generic nearby-places directory. A visitor should understand why a place matters, how it relates to the destination, and which traditions or historical sources support the account.
+
+**Discovery questions to validate:**
+- What did visitors know about the destination before travelling?
+- Which associated sacred places did they know about, visit or miss?
+- How did they discover those places: local people, guides, family, maps, search or chance?
+- Did they have enough time and practical information to visit them?
+- Which language and story format would have helped?
+- Did they want a connected route, or simply context they could explore before/after the trip?
+- How do awareness and knowledge gaps vary by home state, language, age and first-time/repeat status?
+
+**Research caution:** "Most North Indian visitors are unaware" and "most Hampi visitors miss these places" are hypotheses from the product owner's observations, not quantified findings. Validate them with interviews, intercept surveys and credible visitor data before using them in market sizing or launch claims.
+
 ## 4.2 User problem statement
 
 "When I visit a temple I do not know well, I want to understand its significance, history, traditions and stories in a language and format I can follow, so that the visit has more context and meaning—without distracting me from worship or asking me to use my phone where it is prohibited."
