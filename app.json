@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Temple Tales",
+    "slug": "temple-tales",
+    "scheme": "templetales",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "supportsTablet": true },
+    "android": { "package": "com.templetales.app" }
+  }
+}
