@@ -12,7 +12,7 @@ export const temples: Temple[] = [
   {
     id: "mantralaya", name: "Mantralayam", place: "Kurnool, Andhra Pradesh",
     tagline: "The sacred abode of Sri Raghavendra Swamy",
-    image: "https://images.unsplash.com/photo-1606293926075-69a00db 위",
+    image: "https://images.unsplash.com/photo-1606293926075-69a00db0b9a4?w=1000",
     category: "Pilgrimage", duration: "14 min"
   },
   {
