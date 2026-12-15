@@ -18,16 +18,16 @@ export default function HomeScreen() {
     <View style={s.hero}>
       <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
-      <View style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{t("kashi")}</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
+      <View style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{t("kashi")}</Text><Text style={s.heroSub}>{t("heroSub")}</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
     </View>
-    <SectionTitle title={t("continue")} action="See all"/>
+    <SectionTitle title={t("continue")} action={t("seeAll")}/>
     <View style={s.continueCard}><View style={s.playCircle}><Ionicons name="play" size={17} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>{t("mantralayam")}</Text><Text style={s.cardSub}>{t("chapter2")}</Text><View style={s.progress}><View style={s.progressFill}/></View></View><Text style={s.duration}>06:24</Text></View>
-    <SectionTitle title={t("stories")} action="Explore all"/>
+    <SectionTitle title={t("stories")} action={t("exploreAll")}/>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingRight:20}}>
       {temples.map(t=><Pressable key={t.id} onPress={() => router.push(`/temple/${t.id}`)} style={s.templeCard}><Image source={{uri:t.image}} style={s.templeImage}/><Text style={s.templePlace}>{t.place}</Text><Text style={s.templeName}>{t.name}</Text><Text style={s.templeTag}>{t.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{t.category}</Text><Text style={s.metaText}>· {t.duration}</Text></View></Pressable>)}
     </ScrollView>
     <SectionTitle title={t("regions")}/>
-    <View style={s.regionGrid}>{["North India","South India","East India","West India"].map((v,i)=><Pressable key={v} style={s.region}><Text style={s.regionIcon}>{["🏔️","🪷","🌿","🛕"][i]}</Text><Text style={s.regionText}>{v}</Text><Ionicons name="arrow-forward" size={15} color={COLORS.saffron}/></Pressable>)}</View>
+    <View style={s.regionGrid}>{[t("northRegion"),t("southRegion"),t("eastRegion"),t("westRegion")].map((v,i)=><Pressable key={v} style={s.region}><Text style={s.regionIcon}>{["🏔️","🪷","🌿","🛕"][i]}</Text><Text style={s.regionText}>{v}</Text><Ionicons name="arrow-forward" size={15} color={COLORS.saffron}/></Pressable>)}</View>
     <Text style={s.footer}>Stories that bring every visit closer to its meaning.</Text>
   </ScrollView>;
 }
