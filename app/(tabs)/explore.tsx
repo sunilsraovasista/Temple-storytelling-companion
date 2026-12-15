@@ -94,7 +94,7 @@ export default function ExploreScreen() {
             <Text style={s.place}>{temple.place}</Text>
             <Text style={s.name}>{temple.name}</Text>
             <Text style={s.desc}>{temple.tagline}</Text>
-            <Text style={s.preview}>{temple.category} · Preview</Text>
+            <Text style={s.preview}>{temple.category} · {t("previewOnly")}</Text>
           </View>
           <Ionicons name="chevron-forward" size={17} color={COLORS.muted}/>
         </Pressable>
@@ -102,14 +102,14 @@ export default function ExploreScreen() {
       {filteredTemples.length === 0 ? (
         <View style={s.empty}>
           <Ionicons name="search-outline" size={25} color={COLORS.muted}/>
-          <Text style={s.emptyTitle}>No sample stories match</Text>
-          <Text style={s.emptyText}>Try another temple, city or region. This preview currently contains only a small sample set.</Text>
+          <Text style={s.emptyTitle}>{t("noMatches")}</Text>
+          <Text style={s.emptyText}>{t("noMatchesHint")}</Text>
           <Pressable accessibilityRole="button" onPress={() => { setRegion(null); setSearch(""); }} style={s.clearButton}>
             <Text style={s.clearText}>{t("seeAll")}</Text>
           </Pressable>
         </View>
       ) : null}
-      <Text style={s.footer}>Sample story previews only · coverage is not a complete temple directory.</Text>
+      <Text style={s.footer}>{t("previewOnly")}</Text>
     </ScrollView>
   );
 }
