@@ -23,8 +23,12 @@ export async function getSavedStories(): Promise<SavedStory[]> {
       Boolean(item && typeof item === "object" &&
         typeof item.id === "string" &&
         typeof item.templeId === "string" &&
+        typeof item.templeName === "string" &&
         typeof item.chapterId === "string" &&
-        typeof item.body === "string")
+        typeof item.chapterTitle === "string" &&
+        typeof item.language === "string" &&
+        typeof item.body === "string" &&
+        typeof item.savedAt === "string")
     );
   } catch {
     return [];
