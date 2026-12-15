@@ -4,27 +4,28 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { COLORS } from "../../src/theme";
 import { temples } from "../../src/data/temples";
+import { useLocale } from "../../src/i18n";
 
 function SectionTitle({title, action}: {title:string; action?:string}) {
   return <View style={s.sectionHead}><Text style={s.sectionTitle}>{title}</Text>{action ? <Text style={s.action}>{action}</Text> : null}</View>;
 }
 export default function HomeScreen() {
   return <ScrollView style={s.screen} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
-    <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>Namaste <Text style={s.wave}>🙏</Text></Text></View><Pressable style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
+    <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>{t("namaste")} <Text style={s.wave}>🙏</Text></Text></View><Pressable style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
     <Text style={s.intro}>Every temple has a story.{ "\n" }Discover the ones waiting for you.</Text>
-    <Pressable style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><Text style={s.searchText}>Search a temple or a story</Text><Ionicons name="options-outline" size={19} color={COLORS.muted}/></Pressable>
+    <Pressable style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><Text style={s.searchText}>{t("search")}</Text><Ionicons name="options-outline" size={19} color={COLORS.muted}/></Pressable>
     <View style={s.hero}>
       <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
-      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>A STORY TO BEGIN WITH</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>Explore the story</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
+      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
     </View>
-    <SectionTitle title="Continue your journey" action="See all"/>
-    <View style={s.continueCard}><View style={s.playCircle}><Ionicons name="play" size={17} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>The story of Mantralayam</Text><Text style={s.cardSub}>Chapter 2 · The life of the saint</Text><View style={s.progress}><View style={s.progressFill}/></View></View><Text style={s.duration}>06:24</Text></View>
-    <SectionTitle title="Stories worth knowing" action="Explore all"/>
+    <SectionTitle title={t("continue")} action="See all"/>
+    <View style={s.continueCard}><View style={s.playCircle}><Ionicons name="play" size={17} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>{t("mantralayam")}</Text><Text style={s.cardSub}>{t("chapter2")}</Text><View style={s.progress}><View style={s.progressFill}/></View></View><Text style={s.duration}>06:24</Text></View>
+    <SectionTitle title={t("stories")} action="Explore all"/>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingRight:20}}>
       {temples.map(t=><Pressable key={t.id} onPress={() => router.push(`/temple/${t.id}`)} style={s.templeCard}><Image source={{uri:t.image}} style={s.templeImage}/><Text style={s.templePlace}>{t.place}</Text><Text style={s.templeName}>{t.name}</Text><Text style={s.templeTag}>{t.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{t.category}</Text><Text style={s.metaText}>· {t.duration}</Text></View></Pressable>)}
     </ScrollView>
-    <SectionTitle title="Explore by region"/>
+    <SectionTitle title={t("regions")}/>
     <View style={s.regionGrid}>{["North India","South India","East India","West India"].map((v,i)=><Pressable key={v} style={s.region}><Text style={s.regionIcon}>{["🏔️","🪷","🌿","🛕"][i]}</Text><Text style={s.regionText}>{v}</Text><Ionicons name="arrow-forward" size={15} color={COLORS.saffron}/></Pressable>)}</View>
     <Text style={s.footer}>Stories that bring every visit closer to its meaning.</Text>
   </ScrollView>;
