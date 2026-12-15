@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, View, Text, Image, Pressable, StyleSheet } from "react-native";
+import { ScrollView, View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { COLORS } from "../../src/theme";
@@ -14,11 +14,11 @@ export default function HomeScreen() {
     <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>Namaste <Text style={s.wave}>🙏</Text></Text></View><Pressable style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
     <Text style={s.intro}>Every temple has a story.{ "\n" }Discover the ones waiting for you.</Text>
     <Pressable style={s.search} onPress={() => router.push("/(tabs)/explore")}><Ionicons name="search" size={19} color={COLORS.muted}/><Text style={s.searchText}>Search a temple or a story</Text><Ionicons name="options-outline" size={19} color={COLORS.muted}/></Pressable>
-    <View style={s.hero}>
-      <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
+    <Pressable style={s.hero} onPress={() => router.push("/temple/kashi")}>
+      <TempleArtwork image={temples[0].image} style={StyleSheet.absoluteFillObject} iconSize={44}/>
       <View style={s.heroShade}/>
-      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>A STORY TO BEGIN WITH</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>Explore the story</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
-    </View>
+      <View style={s.heroContent}><Text style={s.heroTag}>A STORY TO BEGIN WITH</Text><Text style={s.heroTitle}>The stories{ "\n" }of Kashi</Text><Text style={s.heroSub}>Explore the name, sacred tradition and riverfront setting of Shri Kashi Vishwanath.</Text><View style={s.heroButton}><Text style={s.heroButtonText}>Explore the story</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></View></View>
+    </Pressable>
     <SectionTitle title="Begin a story journey" action="Explore all"/>
     <Pressable style={s.continueCard} onPress={() => router.push("/temple/kashi")}><View style={s.playCircle}><Ionicons name="book-outline" size={18} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>Start with Shri Kashi Vishwanath</Text><Text style={s.cardSub}>3 source-linked research-preview chapters</Text></View><Ionicons name="arrow-forward" size={17} color={COLORS.saffron}/></Pressable>
     <SectionTitle title="Stories worth knowing" action="Explore all"/>
