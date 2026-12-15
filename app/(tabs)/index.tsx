@@ -10,14 +10,15 @@ function SectionTitle({title, action}: {title:string; action?:string}) {
   return <View style={s.sectionHead}><Text style={s.sectionTitle}>{title}</Text>{action ? <Text style={s.action}>{action}</Text> : null}</View>;
 }
 export default function HomeScreen() {
+  const { t } = useLocale();
   return <ScrollView style={s.screen} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
     <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>{t("namaste")} <Text style={s.wave}>🙏</Text></Text></View><Pressable style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
-    <Text style={s.intro}>Every temple has a story.{ "\n" }Discover the ones waiting for you.</Text>
+    <Text style={s.intro}>{t("intro")}</Text>
     <Pressable style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><Text style={s.searchText}>{t("search")}</Text><Ionicons name="options-outline" size={19} color={COLORS.muted}/></Pressable>
     <View style={s.hero}>
       <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
-      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
+      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{t("kashi")}</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
     </View>
     <SectionTitle title={t("continue")} action="See all"/>
     <View style={s.continueCard}><View style={s.playCircle}><Ionicons name="play" size={17} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>{t("mantralayam")}</Text><Text style={s.cardSub}>{t("chapter2")}</Text><View style={s.progress}><View style={s.progressFill}/></View></View><Text style={s.duration}>06:24</Text></View>
