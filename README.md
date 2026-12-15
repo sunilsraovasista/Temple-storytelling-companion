@@ -32,10 +32,8 @@ This is **not primarily a temple-discovery directory or puja-booking app**. The 
 - [MVP roadmap](docs/ROADMAP.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
 
-## Inspiration and research references
-The Temple Girl; AppsForBharat / Sri Mandir; Dex by Headout; MyAudioTour; DigiTour; Paryatan – Kashi; Spotstream; Devomsa; Katha.
-
-These are research references only, not partnerships or endorsements. Competitor claims, current availability and feature details must be re-verified during formal discovery.
+## Research status
+The product is documented through user problem, temple-content governance, accessibility, language and respectful on-site experience requirements. No named third-party comparison is included in this deliverable.
 
 ## Status
 Product concept and initial documentation. No implementation or temple permission is implied by this repository.
