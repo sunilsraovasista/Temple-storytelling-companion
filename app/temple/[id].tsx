@@ -4,6 +4,7 @@ import { useLocalSearchParams, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../src/theme";
 import { temples } from "../../src/data/temples";
+import { useLocale } from "../../src/i18n";
 
 const chapters = [
   { title: "A place through time", note: "Origins and historical setting", minutes: "4 min" },
@@ -12,6 +13,7 @@ const chapters = [
   { title: "Architecture and living heritage", note: "What to notice and understand", minutes: "3 min" }
 ];
 export default function TempleDetailScreen() {
+  const { t } = useLocale();
   const { id } = useLocalSearchParams<{id:string}>();
   const temple = temples.find(item => item.id === id);
   if (!temple) return <View style={s.screen}><Text style={s.title}>Story not found</Text><Pressable onPress={()=>router.back()}><Text style={s.link}>Go back</Text></Pressable></View>;
@@ -21,10 +23,10 @@ export default function TempleDetailScreen() {
       <Text style={s.tagline}>{temple.tagline}</Text>
       <Text style={s.paragraph}>Every sacred place carries layers of history, faith and living tradition. Begin with a short introduction, then explore the chapters at your own pace.</Text>
       <View style={s.notice}><Ionicons name="information-circle-outline" size={19} color={COLORS.green}/><Text style={s.noticeText}>Story content is being researched and reviewed. Historical evidence and traditional accounts will be clearly distinguished in published chapters.</Text></View>
-      <View style={s.row}><Text style={s.section}>The story, chapter by chapter</Text><Text style={s.count}>4 chapters</Text></View>
+      <View style={s.row}><Text style={s.section}>{t("chapters")}</Text><Text style={s.count}>4 chapters</Text></View>
       {chapters.map((chapter,index)=><Pressable key={chapter.title} style={s.chapter}><View style={s.number}><Text style={s.numberText}>{String(index+1).padStart(2,"0")}</Text></View><View style={{flex:1}}><Text style={s.chapterTitle}>{chapter.title}</Text><Text style={s.chapterNote}>{chapter.note}</Text><Text style={s.minutes}>{chapter.minutes}</Text></View><Ionicons name="chevron-forward" size={18} color={COLORS.muted}/></Pressable>)}
-      <Pressable style={s.listen}><Ionicons name="headset-outline" size={19} color="#fff"/><Text style={s.listenText}>Listen to the introduction</Text></Pressable>
-      <Text style={s.small}>You can explore before your visit and continue afterwards. Always follow the temple's rules about mobile phone use.</Text>
+      <Pressable style={s.listen}><Ionicons name="headset-outline" size={19} color="#fff"/><Text style={s.listenText}>{t("listen")}</Text></Pressable>
+      <Text style={s.small}>{t("beforeAfter")} Always follow the temple's rules about mobile phone use.</Text>
     </View>
   </ScrollView>;
 }
