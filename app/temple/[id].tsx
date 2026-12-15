@@ -47,6 +47,7 @@ export default function TempleDetailScreen() {
   if (!temple) {
     return <View style={s.notFound}><Text style={s.notFoundTitle}>Story not found</Text><Pressable onPress={() => router.back()}><Text style={s.link}>Go back</Text></Pressable></View>;
   }
+  const activeTemple = temple;
 
   function stopSpeech() {
     void Speech.stop();
@@ -86,7 +87,7 @@ export default function TempleDetailScreen() {
 
   async function toggleSaved() {
     if (!selectedChapter || !chapterBody) return;
-    const id = `${temple.id}:${selectedChapter.id}:${language}`;
+    const id = `${activeTemple.id}:${selectedChapter.id}:${language}`;
     setSaving(true);
     try {
       if (isSaved) {
@@ -95,8 +96,8 @@ export default function TempleDetailScreen() {
       } else {
         await saveStory({
           id,
-          templeId: temple.id,
-          templeName: temple.name,
+          templeId: activeTemple.id,
+          templeName: activeTemple.name,
           chapterId: selectedChapter.id,
           chapterTitle: selectedChapter.titleByLanguage?.[language] ?? selectedChapter.title,
           language,
