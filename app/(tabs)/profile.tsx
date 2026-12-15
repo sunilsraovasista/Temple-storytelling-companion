@@ -19,7 +19,7 @@ export default function ProfileScreen(){
     <Ionicons name="chevron-forward" size={17} color={COLORS.muted}/>
   </Pressable>
   {rows.map(([icon,label,value])=><View key={label} style={s.row}><Ionicons name={icon as any} size={20} color={COLORS.saffron}/><View style={{flex:1}}><Text style={s.label}>{label}</Text><Text style={s.value}>{value}</Text></View><Ionicons name="information-circle-outline" size={17} color={COLORS.muted}/></View>)}
-  <Text style={s.languageFoot}>8 interface languages available. Story narration and chapter translations are shown only when reviewed content exists; language selection does not fabricate translations.</Text>
+  <Text style={s.languageFoot}>12 interface languages available. Story narration and chapter translations are shown only when reviewed content exists; language selection does not fabricate translations.</Text>
   <Modal visible={picker} transparent animationType="slide" onRequestClose={()=>setPicker(false)}>
     <View style={s.modalShade}><View style={s.modal}>
       <View style={s.modalHead}><Text style={s.modalTitle}>{t("selectLanguage")}</Text><Pressable onPress={()=>setPicker(false)} accessibilityLabel="Close language picker"><Ionicons name="close" size={23} color={COLORS.ink}/></Pressable></View>
