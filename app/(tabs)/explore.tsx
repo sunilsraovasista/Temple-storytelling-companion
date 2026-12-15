@@ -56,7 +56,7 @@ export default function ExploreScreen() {
         <Pressable onPress={() => setSelectedRegion(null)} style={[s.regionChip, !selectedRegion && s.regionChipActive]}>
           <Text style={[s.regionChipText, !selectedRegion && s.regionChipTextActive]}>All regions</Text>
         </Pressable>
-        {regions.map((region, index) => (
+        {regions.map(region => (
           <Pressable key={region} onPress={() => setSelectedRegion(selectedRegion === region ? null : region)} style={[s.regionChip, selectedRegion === region && s.regionChipActive]}>
             <Text style={[s.regionChipText, selectedRegion === region && s.regionChipTextActive]}>{region}</Text>
           </Pressable>
