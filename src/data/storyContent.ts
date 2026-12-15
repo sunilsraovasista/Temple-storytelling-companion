@@ -44,7 +44,9 @@ export type StoryClaim = {
 export type StoryChapter = {
   id: string;
   title: string;
+  titleByLanguage?: Partial<Record<StoryLanguageCode, string>>;
   summary: string;
+  summaryByLanguage?: Partial<Record<StoryLanguageCode, string>>;
   minutes: number;
   body: Partial<Record<StoryLanguageCode, string>>;
   claimIds: string[];
@@ -145,7 +147,9 @@ export const kashiStory: TempleStory = {
     {
       id: "name-and-deity",
       title: "A name that points to Shiva",
+      titleByLanguage: { hi: "शिव की ओर संकेत करता एक नाम" },
       summary: "Understand the name Vishwanatha and the shrine's devotional identity.",
+      summaryByLanguage: { hi: "विश्वनाथ नाम और मंदिर की भक्ति-परंपरा को समझें।" },
       minutes: 3,
       body: {
         en: "The temple in Varanasi is dedicated to Lord Shiva. The district administration describes its main deity as Vishvanatha or Vishveshvara — a name commonly rendered as “Ruler of the Universe”. The shrine is also counted among the twelve Jyotirlingas. For devotees, this places the temple within a sacred tradition centred on Shiva. The name is more than a label: it tells you how the deity is understood in worship and in the story of Kashi.",
@@ -158,7 +162,9 @@ export const kashiStory: TempleStory = {
     {
       id: "shrine-and-river",
       title: "The shrine beside the Ganga",
+      titleByLanguage: { hi: "गंगा के किनारे स्थित मंदिर" },
       summary: "Explore the temple's setting and the modern connection to the riverfront.",
+      summaryByLanguage: { hi: "मंदिर के स्थान और नदी-तट से उसके आधुनिक संबंध को समझें।" },
       minutes: 3,
       body: {
         en: "The district administration places the temple on the western bank of the Ganga. The shrine and the riverfront are connected in the visitor landscape: the Kashi Vishwanath Corridor was developed to connect the temple complex with the ghats and riverbank. A Government of India parliamentary answer records that the first phase, including the dedicated corridor towards the Ganga, was opened to the public on 13 December 2021. This is a modern public-development story, distinct from the temple's sacred traditions.",
@@ -171,7 +177,9 @@ export const kashiStory: TempleStory = {
     {
       id: "jyotirlinga-tradition",
       title: "Understanding the Jyotirlinga tradition",
+      titleByLanguage: { hi: "ज्योतिर्लिंग परंपरा को समझना" },
       summary: "Learn what the term signals in Hindu devotional tradition.",
+      summaryByLanguage: { hi: "जानें कि हिंदू भक्ति-परंपरा में इस शब्द का क्या अर्थ है।" },
       minutes: 3,
       body: {
         en: "The Varanasi district's official temple description counts Kashi Vishwanath among the twelve Jyotirlingas. Its temple guide describes the Jyotirlinga tradition through the image of a pillar of light associated with Shiva. This is a description of Hindu religious tradition, not a claim that can be dated or tested as an archaeological event. When a visitor hears “Jyotirlinga”, the term signals a particular form of devotion and sacred meaning.",
