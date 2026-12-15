@@ -34,7 +34,7 @@ type LocaleCoverage = { [L in Language]: { [K in keyof typeof copy.en]: string }
 const localeCoverage: LocaleCoverage = copy;
 void localeCoverage;
 type LocaleValue={language:Language;setLanguage:(language:Language)=>Promise<void>;t:(key:string)=>string};
-const LocaleContext=createContext<LocaleValue>({language:"en",setLanguage:async()=>{},t:key=>copy.en[key]||key});
+const LocaleContext=createContext<LocaleValue>({language:"en",setLanguage:async()=>{},t:key=>copy.en[key as keyof typeof copy.en]||key});
 export function LocaleProvider({children}:{children:React.ReactNode}){
  const [language,setLanguageState]=useState<Language>("en");
  useEffect(()=>{AsyncStorage.getItem("temple-story-language").then(value=>{if(LANGUAGES.some(item=>item.code===value))setLanguageState(value as Language)}).catch(()=>{});},[]);
