@@ -21,8 +21,6 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Deduplicate native dependencies
-        run: npm dedupe
       - name: Check Expo package compatibility
         run: npx expo install --check
       - name: Expo Doctor
