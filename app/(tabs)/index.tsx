@@ -16,15 +16,16 @@ export default function HomeScreen() {
   const regionForTemple=(id:string):"north"|"south"|null=>id==="kashi"?"north":id==="mantralayam"||id==="hampi"?"south":null;
   const normalizedSearch=search.trim().toLowerCase();
   const filteredTemples=temples.filter(item=>(!regionFilter||regionForTemple(item.id)===regionFilter)&&(!normalizedSearch||[item.name,item.place,item.tagline,item.category].some(value=>value.toLowerCase().includes(normalizedSearch))));
+  const featuredTemple=filteredTemples[0];
   return <ScrollView style={s.screen} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
     <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>{t("namaste")} <Text style={s.wave}>🙏</Text></Text></View><Pressable accessibilityRole="button" accessibilityLabel={t("profileTab")} onPress={()=>router.push("/profile")} style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
     <Text style={s.intro}>{t("intro")}</Text>
     <View style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><TextInput accessibilityLabel={t("search")} value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={s.searchInput}/>{search.length>0?<Pressable onPress={()=>setSearch("")} accessibilityLabel="Clear search"><Ionicons name="close-circle" size={18} color={COLORS.muted}/></Pressable>:null}</View>
-    <View style={s.hero}>
-      <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
+    {featuredTemple?<View style={s.hero}>
+      <Image source={{uri: featuredTemple.image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
-      <View style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{t("kashi")}</Text><Text style={s.heroSub}>{t("heroSub")}</Text><Pressable accessibilityRole="button" onPress={()=>router.push("/temple/kashi")} style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
-    </View>
+      <View style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{featuredTemple.name}</Text><Text style={s.heroSub}>{featuredTemple.tagline}</Text><Pressable accessibilityRole="button" onPress={()=>router.push(`/temple/${featuredTemple.id}`)} style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
+    </View>:null}
     <SectionTitle title={t("stories")} action={t("exploreAll")} onAction={()=>{setSearch("");setRegionFilter(null)}}/>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingRight:20}}>
       {filteredTemples.map(t=><Pressable key={t.id} onPress={() => router.push(`/temple/${t.id}`)} style={s.templeCard}><Image source={{uri:t.image}} style={s.templeImage}/><Text style={s.templePlace}>{t.place}</Text><Text style={s.templeName}>{t.name}</Text><Text style={s.templeTag}>{t.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{t.category}</Text><Text style={s.metaText}>· {t.duration}</Text></View></Pressable>)}
