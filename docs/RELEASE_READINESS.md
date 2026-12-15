@@ -45,3 +45,9 @@ Pause affected content or feature immediately for serious factual/tradition misr
 
 ## Non-goals for initial pilot
 No puja booking, commerce, generic temple directory, forced GPS, automatic audio trigger, or claim that the app replaces local guides, temple authorities or lived worship.
+
+## Media rights gate
+- Every temple photograph, illustration, map, audio recording and narration voice has documented ownership/license, source, attribution requirement, permitted territories/use and expiry where applicable.
+- Do not ship remote stock URLs or scraped temple imagery as final content without rights verification and stable hosting/consent.
+- Temple-specific images must be contextually accurate; generic/placeholder imagery must be visibly marked in preview builds.
+- Narration scripts and voice recordings require reviewer approval and documented rights; synthetic voice output is not presumed rights-cleared.
