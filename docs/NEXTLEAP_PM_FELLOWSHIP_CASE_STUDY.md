@@ -1051,3 +1051,13 @@ The present structure's construction date is not used in the first story draft b
 ## Final product principle
 
 Technology should help people understand and appreciate India's temples. It must not distract from worship, violate temple rules or replace the lived spiritual experience.
+
+
+## Implementation evidence — 15 Dec 2026
+
+The first working mobile vertical slice is available for review in [PR #1](https://github.com/sunilsraovasista/Temple-storytelling-companion/pull/1). It includes manual temple search, region filtering, temple profiles, three source-linked Kashi research-preview chapters, claim classification, a 14-language selector with pending translations clearly marked, user-triggered device text-to-speech and local offline chapter saving.
+
+CI passed Expo package compatibility, Expo Doctor, TypeScript, story source/claim/language validation and Android bundle export.
+
+### Release boundary
+The Kashi text remains a research preview pending independent subject, cultural and language review. Location/proximity, recorded human narration, reviewed translations beyond the current English/Hindi preview, a full editorial CMS, temple-authority permissions and production content operations are not yet implemented. A passing CI run validates this code slice only; it is not a public launch or temple approval.
