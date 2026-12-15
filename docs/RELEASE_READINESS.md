@@ -51,3 +51,8 @@ No puja booking, commerce, generic temple directory, forced GPS, automatic audio
 - Do not ship remote stock URLs or scraped temple imagery as final content without rights verification and stable hosting/consent.
 - Temple-specific images must be contextually accurate; generic/placeholder imagery must be visibly marked in preview builds.
 - Narration scripts and voice recordings require reviewer approval and documented rights; synthetic voice output is not presumed rights-cleared.
+
+## Current prototype limitations
+- Home search and region chips operate only on the three local sample preview records (Kashi, Mantralayam and Hampi). This is a story-preview navigation aid, not a complete temple directory or national discovery service; east/west currently have no sample records.
+- Cards show “Preview”, not estimated narration duration. No fabricated reading/audio progress is shown.
+- Generic chapter outlines are not published story content. Detail view discloses English preview and narration availability; chapter translation and audio remain disabled until reviewed content exists.
