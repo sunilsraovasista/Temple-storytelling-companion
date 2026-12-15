@@ -1028,29 +1028,16 @@ A credible NextLeap-style graduation project should include the evidence below, 
 
 ---
 
-# 16. References and research notes
+# 16. Research integrity and evidence boundaries
 
-Public product descriptions are a starting point for desk research, not proof of hands-on feature behaviour. Re-test current products before final competitive claims.
+This case study is written from the approved product problem, stated observations, and hypotheses to validate. It intentionally contains no named third-party product comparisons, competitor names, or inspiration-brand claims.
 
-- NextLeap Product Manager Fellowship curriculum: https://nextleap.app/course/product-management-course
-- NextLeap Associate Product Manager Fellowship overview: https://nextleap.app/course/apm-fellowship
-- The Temple Girl channel: https://www.youtube.com/@thetemplegirl
-- Temple Girl Kids: https://templegirl.com/
-- Sri Mandir: https://www.srimandir.com/
-- Dex by Headout: https://dex.headout.com/
-- MyAudioTour: https://audiotour.app/
-- Paryatan – Kashi app listing: https://play.google.com/store/apps/details?id=com.valiance.paryatan
-
-**Research observations captured on 14 December 2026:**
-- The Temple Girl publicly describes temple storytelling, cultural context and stories behind rituals; Temple Girl Kids presents audio-first stories tied to real temples.
-- Sri Mandir publicly presents a broad devotional ecosystem including puja/chadhava, devotional music, literature, panchang and stories.
-- Dex publicly positions itself around immersive, cinematic place-based storytelling.
-- MyAudioTour publicly describes GPS-triggered audio stories at Indian landmarks, including temples.
-- Paryatan's public app listing describes Kashi-focused maps, location-based audio stories, thematic trails and Hindi/English support.
-
-These observations do not establish product quality, active user counts, market share or feature superiority. Those require separate verification.
-
----
+- Product behavior, feature quality, audience reach, market share, pricing and user outcomes must not be stated as facts without current, dated, verifiable evidence.
+- Public descriptions are not proof of hands-on behavior or feature availability.
+- User observations such as awareness gaps or missed associated sacred places remain hypotheses until visitor interviews, intercept surveys or credible datasets quantify them.
+- Every research finding must record source type, date, geography, method, sample size, confidence and limitations.
+- Distinguish facts, temple traditions, beliefs, local interpretations and contested accounts. Attribute rather than flatten.
+- Keep product requirements grounded in visitor needs: temple-specific depth, reviewed provenance, multilingual experience, optional location, phone-restriction-aware use and continuation before/after the visit.
 
 ## Final product principle
 
