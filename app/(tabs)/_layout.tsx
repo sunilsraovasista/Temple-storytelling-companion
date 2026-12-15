@@ -4,6 +4,7 @@ import { COLORS } from "../../src/theme";
 import { useLocale } from "../../src/i18n";
 
 export default function TabLayout() {
+  const { t } = useLocale();
   return <Tabs screenOptions={{
     headerShown: false,
     tabBarActiveTintColor: COLORS.saffron,
