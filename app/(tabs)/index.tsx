@@ -13,7 +13,7 @@ export default function HomeScreen() {
   const { t } = useLocale();
   const [search,setSearch]=React.useState("");
   const [regionFilter,setRegionFilter]=React.useState<"north"|"south"|"east"|"west"|null>(null);
-  const regionForTemple=(id:string):"north"|"south"=>id==="kashi"?"north":"south";
+  const regionForTemple=(id:string):"north"|"south"|null=>id==="kashi"?"north":id==="mantralayam"||id==="hampi"?"south":null;
   const normalizedSearch=search.trim().toLowerCase();
   const filteredTemples=temples.filter(item=>(!regionFilter||regionForTemple(item.id)===regionFilter)&&(!normalizedSearch||[item.name,item.place,item.tagline,item.category].some(value=>value.toLowerCase().includes(normalizedSearch))));
   return <ScrollView style={s.screen} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
