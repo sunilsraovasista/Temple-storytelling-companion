@@ -158,6 +158,25 @@ export default function TempleDetailScreen() {
 
         <Text style={s.readerBody}>{chapterBody}</Text>
 
+        <View style={s.claimsBlock}>
+          <Text style={s.sourcesTitle}>How to understand the claims</Text>
+          {selectedChapter.claimIds.map(claimId => {
+            const claim = story.claims.find(item => item.id === claimId);
+            if (!claim) return null;
+            const label = claim.evidenceType === "religious_tradition"
+              ? "Religious tradition"
+              : claim.evidenceType === "documented_public_record"
+                ? "Documented public record"
+                : "Official description";
+            return (
+              <View key={claim.id} style={s.claimRow}>
+                <Text style={s.claimLabel}>{label}</Text>
+                <Text style={s.claimText}>{claim.statement}</Text>
+              </View>
+            );
+          })}
+        </View>
+
         <View style={s.actions}>
           <Pressable style={s.primaryAction} onPress={readAloud}>
             <Ionicons name={isSpeaking ? "pause" : "volume-high-outline"} size={17} color="#FFFFFF"/>
@@ -329,6 +348,10 @@ const s=StyleSheet.create({
   pendingDot:{width:5,height:5,borderRadius:3,backgroundColor:COLORS.saffron},
   languageNote:{fontSize:10,lineHeight:15,color:COLORS.muted,marginTop:-7},
   readerBody:{fontSize:16,lineHeight:28,color:COLORS.ink,marginTop:20},
+  claimsBlock:{marginTop:22,padding:14,backgroundColor:COLORS.card,borderRadius:15,borderWidth:1,borderColor:COLORS.line},
+  claimRow:{paddingVertical:10,borderTopWidth:1,borderTopColor:COLORS.line},
+  claimLabel:{fontSize:9,letterSpacing:0.8,textTransform:"uppercase",fontWeight:"800",color:COLORS.saffron},
+  claimText:{fontSize:11,lineHeight:17,color:COLORS.ink,marginTop:4},
   actions:{gap:9,marginTop:22},
   primaryAction:{backgroundColor:COLORS.saffron,borderRadius:26,paddingVertical:14,paddingHorizontal:16,flexDirection:"row",alignItems:"center",justifyContent:"center",gap:9},
   primaryActionText:{fontSize:12,color:"#FFFFFF",fontWeight:"800"},
