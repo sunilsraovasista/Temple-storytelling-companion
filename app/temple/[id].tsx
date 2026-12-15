@@ -54,10 +54,10 @@ export default function TempleDetailScreen() {
   }
 
   function chooseLanguage(code: StoryLanguageCode) {
-    if (!selectedChapter?.body[code] && !story?.chapters.some(chapter => chapter.body[code])) {
+    if (!selectedChapter?.body[code]) {
       Alert.alert(
         "Translation in review",
-        `${languageOptions.find(item => item.code === code)?.label ?? code} content is being translated and reviewed. This chapter is currently available in English and Hindi preview text.`
+        `${languageOptions.find(item => item.code === code)?.label ?? code} text for this chapter is still being translated and reviewed. Choose a language with available chapter text.`
       );
       return;
     }
