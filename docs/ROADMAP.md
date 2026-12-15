@@ -5,7 +5,7 @@ This is a hypothesis-driven roadmap. Dates and scope should be set after discove
 ## Phase 0 — Discovery
 - Interview first-time and repeat temple visitors.
 - Understand current search, YouTube and local-guide behavior.
-- Audit closest competitor apps hands-on.
+- Audit the visitor's current information journey across search, books, video, local guides, signage and temple publications.
 - Research Kashi Vishwanath using attributable sources.
 - Confirm temple rules and permitted visitor-area experiences.
 - Validate language needs and accessibility.
@@ -16,7 +16,7 @@ Exit evidence: validated user problem, pilot scope, source plan and rules map.
 - Define temple, story, chapter and source data models.
 - Establish evidence labels and review workflow.
 - Produce a first reviewed story set.
-- Test English and Hindi localization.
+- Build a multi-language content model and publish each language only after language and subject-matter review; select pilot language coverage through visitor research.
 
 Exit evidence: approved content that can be delivered consistently.
 
