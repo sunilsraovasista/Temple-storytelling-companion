@@ -56,3 +56,6 @@ No puja booking, commerce, generic temple directory, forced GPS, automatic audio
 - Home search and region chips operate only on the three local sample preview records (Kashi, Mantralayam and Hampi). This is a story-preview navigation aid, not a complete temple directory or national discovery service; east/west currently have no sample records.
 - Cards show “Preview”, not estimated narration duration. No fabricated reading/audio progress is shown.
 - Generic chapter outlines are not published story content. Detail view discloses English preview and narration availability; chapter translation and audio remain disabled until reviewed content exists.
+
+## User journey acceptance checklist
+See [USER_JOURNEY_QA.md](./USER_JOURNEY_QA.md) for reproducible Home/Explore search and region filtering, 12-language preference persistence, bookmark save/reopen/remove, unknown temple handling and content/temple etiquette checks. These device steps are still outstanding; automated CI does not substitute for Android/iOS acceptance.
