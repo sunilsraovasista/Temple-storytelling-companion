@@ -62,7 +62,7 @@ export default function TempleDetailScreen() {
   useEffect(() => () => { void Speech.stop(); }, []);
 
   if (!temple) {
-    return <View style={s.notFound}><Text style={s.notFoundTitle}>Story not found</Text><Pressable onPress={() => router.back()}><Text style={s.link}>Go back</Text></Pressable></View>;
+    return <View style={s.notFound}><Text style={s.notFoundTitle}>{t("notFound")}</Text><Pressable onPress={() => router.back()}><Text style={s.link}>{t("back")}</Text></Pressable></View>;
   }
   const activeTemple = temple;
 
@@ -97,7 +97,7 @@ export default function TempleDetailScreen() {
       onStopped: () => setIsSpeaking(false),
       onError: () => {
         setIsSpeaking(false);
-        Alert.alert("Read aloud unavailable", "Your device may not have a voice installed for this language. You can still read the saved text.");
+        Alert.alert(t("readAloud"), t("deviceVoiceNote"));
       },
     });
   }
@@ -137,7 +137,7 @@ export default function TempleDetailScreen() {
         setIsSaved(true);
       }
     } catch {
-      Alert.alert("Could not save this chapter", "Check available device storage and try again.");
+      Alert.alert(t("saveFailed"), t("deviceVoiceNote"));
     } finally {
       setSaving(false);
     }
@@ -147,7 +147,7 @@ export default function TempleDetailScreen() {
     try {
       await Linking.openURL(url);
     } catch {
-      Alert.alert("Could not open source", "Please try opening this source in your browser.");
+      Alert.alert(t("sources"), t("back"));
     }
   }
 
@@ -165,7 +165,7 @@ export default function TempleDetailScreen() {
         <View style={s.previewBanner}>
           <Ionicons name="shield-checkmark-outline" size={18} color={COLORS.green}/>
           <View style={{flex:1}}>
-            <Text style={s.previewTitle}>Research preview · Subject review pending</Text>
+            <Text style={s.previewTitle}>{t("researchPreview")} · {t("reviewPending")}</Text>
             <Text style={s.previewText}>Source-linked draft content. It is not yet approved for final publication.</Text>
           </View>
         </View>
@@ -185,12 +185,12 @@ export default function TempleDetailScreen() {
             );
           })}
         </ScrollView>
-        <Text style={s.languageNote}>All listed Indian languages are part of the content plan. Only reviewed chapter text is enabled; pending translations are not silently substituted.</Text>
+        <Text style={s.languageNote}>{t("chapterLanguageNote")}</Text>
 
         <Text style={s.readerBody}>{chapterBody}</Text>
 
         <View style={s.claimsBlock}>
-          <Text style={s.sourcesTitle}>How to understand the claims</Text>
+          <Text style={s.sourcesTitle}>{t("storyOverview")}</Text>
           {selectedChapter.claimIds.map(claimId => {
             const claim = story.claims.find(item => item.id === claimId);
             if (!claim) return null;
@@ -211,17 +211,17 @@ export default function TempleDetailScreen() {
         <View style={s.actions}>
           <Pressable style={s.primaryAction} onPress={readAloud}>
             <Ionicons name={isSpeaking ? "pause" : "volume-high-outline"} size={17} color="#FFFFFF"/>
-            <Text style={s.primaryActionText}>{isSpeaking ? "Stop read aloud" : "Read aloud · device voice"}</Text>
+            <Text style={s.primaryActionText}>{isSpeaking ? t("stopReadAloud") : t("readAloud")}</Text>
           </Pressable>
           <Pressable style={s.secondaryAction} onPress={toggleSaved} disabled={saving}>
             {saving ? <ActivityIndicator color={COLORS.ink}/> : <Ionicons name={isSaved ? "bookmark" : "bookmark-outline"} size={17} color={COLORS.ink}/>}
-            <Text style={s.secondaryActionText}>{isSaved ? "Remove saved text" : "Save text offline"}</Text>
+            <Text style={s.secondaryActionText}>{isSaved ? t("removeSavedChapter") : t("saveChapter")}</Text>
           </Pressable>
         </View>
-        <Text style={s.audioNote}>Audio is started only when you press the button. This uses your device's text-to-speech voice; it is not a recorded narration. Saving stores the chapter text on this device.</Text>
+        <Text style={s.audioNote}>{t("deviceVoiceNote")}</Text>
 
         <View style={s.sourcesBlock}>
-          <Text style={s.sourcesTitle}>Sources used in this chapter</Text>
+          <Text style={s.sourcesTitle}>{t("sources")}</Text>
           {selectedChapter.sourceIds.map(sourceId => {
             const source = story.sources.find(item => item.id === sourceId);
             if (!source) return null;
@@ -267,12 +267,12 @@ export default function TempleDetailScreen() {
             <View style={s.notice}>
               <Ionicons name="information-circle-outline" size={19} color={COLORS.green}/>
               <View style={{flex:1}}>
-                <Text style={s.noticeTitle}>Research preview</Text>
+                <Text style={s.noticeTitle}>{t("researchPreview")}</Text>
                 <Text style={s.noticeText}>{story.editorialNote}</Text>
               </View>
             </View>
             <View style={s.row}>
-              <Text style={s.section}>The story, chapter by chapter</Text>
+              <Text style={s.section}>{t("chapters")}</Text>
               <Text style={s.count}>{story.chapters.length} chapters</Text>
             </View>
             {story.chapters.map((chapter,index)=>(
@@ -292,7 +292,7 @@ export default function TempleDetailScreen() {
           <View style={s.notice}>
             <Ionicons name="book-outline" size={19} color={COLORS.green}/>
             <View style={{flex:1}}>
-              <Text style={s.noticeTitle}>Story research in progress</Text>
+              <Text style={s.noticeTitle}>{t("researchPreview")}</Text>
               <Text style={s.noticeText}>No unreviewed chapter is presented as a finished story. The editorial team must verify sources, traditions, language and site rules before publication.</Text>
             </View>
           </View>
