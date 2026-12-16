@@ -12,7 +12,7 @@ import { getSavedTempleIds, setTempleSaved } from "../../src/saved";
 import { useLocale } from "../../src/i18n";
 
 export default function TempleDetailScreen() {
-  const { language: interfaceLanguage, t } = useLocale();
+  const { t } = useLocale();
   const params = useLocalSearchParams<{ id: string; chapter?: string }>();
   const temple = temples.find(item => item.id === params.id);
   const story = temple ? storiesByTemple[temple.id] : undefined;
@@ -29,11 +29,6 @@ export default function TempleDetailScreen() {
   useEffect(() => {
     if (typeof params.chapter === "string") setSelectedChapterId(params.chapter);
   }, [params.chapter]);
-
-  useEffect(() => {
-    const preferred = interfaceLanguage as StoryLanguageCode;
-    if (selectedChapter?.body[preferred]) setLanguage(preferred);
-  }, [interfaceLanguage, selectedChapter?.id]);
 
   useEffect(() => {
     if (!temple) return;
