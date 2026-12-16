@@ -9,7 +9,7 @@
 **Problem space:** Visitors often reach a temple without an accessible, coherent understanding of its significance, documented history, traditions, architecture, symbols, and associated stories. Information is scattered across search, videos, books, websites and local guides, and it is not consistently structured for the specific temple or visitor context.  
 **Proposed solution:** A multilingual, temple-specific storytelling experience that people can use before a visit, near a temple only where device use is permitted, and after the visit. It combines short connected chapters, text and immersive audio, adjustable depth, optional location-aware suggestions, and offline access.  
 **Initial pilot hypothesis:** Kashi Vishwanath, Varanasi, subject to research, expert validation, applicable permissions and confirmation of temple rules.  
-**Initial language hypothesis:** Hindi and English.  
+**Initial story-content language pilot:** Hindi and English, subject to review. The interface supports 12 Indian languages; broader chapter translation is a separate editorial programme and must not be inferred from UI localisation.  
 **Product principle:** Technology should support understanding and appreciation, never distract from worship or violate temple rules.
 
 This document applies NextLeap's Product Manager Fellowship thinking sequence: business outcomes and systems thinking; discovery and user research; problem framing and ideation; validation and design; metrics and experimentation; PRD and roadmap; technical readiness and launch. It is a working case study, not a claim that discovery interviews or pilot validation have already happened.
@@ -246,59 +246,54 @@ Do not use total Indian population, all religious visitors or app-store download
 
 ---
 
-# 3. Competitive and alternative analysis
+# 3. Existing alternatives and experience principles
 
-## 3.1 Competitive framing
+## 3.1 Current ways visitors seek context
 
-The product competes with current user behaviour and multiple product categories, not only apps with the same positioning.
+Visitors may use several existing approaches. This is a category-level problem framing, not a named-product comparison or verified teardown.
 
-| Alternative / reference | Observed strength from public materials | What it teaches us | Gap / opportunity to validate |
-|---|---|---|---|
-| The Temple Girl | Temple-specific storytelling, cultural context and creator-led explanations | Story quality, narrative voice and temple-specific context matter | How to scale beyond a creator-led format into structured, multilingual, resumable temple journeys |
-| Temple Girl Kids | Audio-first stories tied to real temples, child-focused and multilingual presentation | A clear audience and screen-light listening can be valuable | Broader audience, visit preparation and post-visit continuity are separate needs to test |
-| Sri Mandir / AppsForBharat | Devotional content, online darshan, puja/chadhava, devotional music, panchang and stories | Strong devotional ecosystem and familiarity with user needs | The proposed product should not copy puja commerce; it focuses on a structured story journey for a specific physical temple |
-| Dex by Headout | Cinematic, immersive place-based storytelling and selectable storytellers | Narrative design and place context can create a more memorable experience | Apply respectful, source-backed storytelling to India's temple context, with explicit rules and offline-first preparation |
-| MyAudioTour | GPS-triggered audio stories across Indian landmarks and temples | Location-aware audio can reduce discovery friction | Do not auto-play; make location optional and temple-rule-aware; build a reviewed temple knowledge model |
-| Paryatan – Kashi | Kashi map, location-based audio stories, thematic trails, Hindi/English and visitor information | A direct local comparator for the proposed pilot geography | Differentiate through temple-specific depth, source provenance, editorial governance and before/after continuity |
-| Google Search / YouTube | Broad, familiar, low-friction discovery | Users already have workarounds and may not want another app | Curated chapter journeys, trust signals and coherent context could reduce fragmented research |
-| Local guides / books | Human expertise, local context and depth | Human interpretation remains valuable | Digital product should complement, not claim to replace, knowledgeable guides |
+| Existing approach | User value | Friction to validate |
+|---|---|---|
+| General web search and long-form video | Broad availability and diverse viewpoints | Fragmented context, uneven source quality, difficult resume and language fit |
+| Local guides and knowledgeable community members | Human interpretation, local nuance and questions | Availability, schedule, language and cost vary; digital should complement human expertise |
+| Maps and destination directories | Orientation, practical place details and nearby points | Often prioritise location and logistics over layered temple-specific explanation |
+| Devotional content services | Familiar spiritual material and devotional routines | A visitor may still need an organized story journey for a particular physical temple |
+| Standalone audio or heritage tours | Place-based narration and hands-free context | Coverage, language depth, offline availability and temple-rule-aware behavior need validation |
 
-## 3.2 Positioning and differentiation hypothesis
+Do not infer product quality, current feature coverage or market share from category descriptions. Conduct dated hands-on research only if it is explicitly commissioned.
 
-**Positioning:** A multilingual, temple-specific storytelling companion for India's temples, helping visitors understand each temple's history, significance, traditions, architecture and associated stories before and after a visit, and near the site only where permitted.
+## 3.2 Positioning and product hypotheses
 
-Potential differentiation:
-1. Temple-level depth rather than a generic list of nearby attractions.
-2. Clear separation of documented history, traditional accounts and religious beliefs.
-3. Source provenance and human review for every published story.
-4. Connected chapters with quick, standard and deep story modes.
-5. Language localisation and narration quality, not machine translation alone.
-6. Offline access before entering areas where phones are restricted.
-7. Optional location suggestions with no automatic playback.
-8. Post-visit continuation and saved progress.
+**Positioning:** A multilingual, temple-specific storytelling companion for India's temples, helping visitors understand history, significance, traditions, architecture and associated stories before and after a visit, and near the site only where permitted.
 
-This is a differentiation hypothesis. Validate with hands-on product teardowns and user tests before making superiority claims.
+Product hypotheses to test:
+1. Temple-level depth and connected chapters are more useful than a generic nearby-attractions list.
+2. Clear separation of documented history, traditional accounts and religious beliefs increases trust.
+3. Source provenance and human review are necessary for responsible publication.
+4. Short, standard and deep story modes can support different levels of familiarity.
+5. Language selection and reviewed narration are more valuable than merely translating navigation labels.
+6. Pre-visit/offline preparation reduces pressure to use phones inside restricted areas.
+7. Optional location suggestions without automatic playback respect visitor intent.
+8. Post-visit continuation and saved progress make the journey coherent.
 
-## 3.3 Competitor teardown checklist
+These are hypotheses, not validated superiority claims.
 
-For each product, test:
+## 3.3 Experience validation checklist
+
+During research, record date, app/site version, device and observed steps. Evaluate:
 - First-use onboarding and permission requests.
-- Search and temple discovery.
+- Manual search and temple discovery.
 - Temple profile information architecture.
-- Story/chapter structure.
-- Language choice and actual translation quality.
+- Story/chapter structure and depth controls.
+- Language selection and actual content translation.
 - Audio controls, transcripts and playback reliability.
-- Offline availability.
-- Location permission and trigger behaviour.
-- Whether playback auto-starts.
-- Accessibility and readability.
-- Trust signals, citations and correction mechanisms.
-- Pricing and paywall placement.
-- Feedback and support flows.
+- Offline availability and progress resume.
+- Location permission, trigger behavior and auto-play.
+- Accessibility, readability and phone-restriction guidance.
+- Trust signals, citations, corrections and editorial review.
+- Pricing/paywall placement, feedback and support.
 
-Record date, app version, device, screenshots and observed steps. Public website descriptions are not proof that every feature works in the current app.
-
----
+Use the evidence to validate user needs and acceptance criteria—not to reproduce third-party names or make unsubstantiated competitor claims.
 
 # 4. Problem framing
 
@@ -1033,29 +1028,16 @@ A credible NextLeap-style graduation project should include the evidence below, 
 
 ---
 
-# 16. References and research notes
+# 16. Research integrity and evidence boundaries
 
-Public product descriptions are a starting point for desk research, not proof of hands-on feature behaviour. Re-test current products before final competitive claims.
+This case study is written from the approved product problem, stated observations, and hypotheses to validate. It intentionally contains no named third-party product comparisons, competitor names, or inspiration-brand claims.
 
-- NextLeap Product Manager Fellowship curriculum: https://nextleap.app/course/product-management-course
-- NextLeap Associate Product Manager Fellowship overview: https://nextleap.app/course/apm-fellowship
-- The Temple Girl channel: https://www.youtube.com/@thetemplegirl
-- Temple Girl Kids: https://templegirl.com/
-- Sri Mandir: https://www.srimandir.com/
-- Dex by Headout: https://dex.headout.com/
-- MyAudioTour: https://audiotour.app/
-- Paryatan – Kashi app listing: https://play.google.com/store/apps/details?id=com.valiance.paryatan
-
-**Research observations captured on 14 December 2026:**
-- The Temple Girl publicly describes temple storytelling, cultural context and stories behind rituals; Temple Girl Kids presents audio-first stories tied to real temples.
-- Sri Mandir publicly presents a broad devotional ecosystem including puja/chadhava, devotional music, literature, panchang and stories.
-- Dex publicly positions itself around immersive, cinematic place-based storytelling.
-- MyAudioTour publicly describes GPS-triggered audio stories at Indian landmarks, including temples.
-- Paryatan's public app listing describes Kashi-focused maps, location-based audio stories, thematic trails and Hindi/English support.
-
-These observations do not establish product quality, active user counts, market share or feature superiority. Those require separate verification.
-
----
+- Product behavior, feature quality, audience reach, market share, pricing and user outcomes must not be stated as facts without current, dated, verifiable evidence.
+- Public descriptions are not proof of hands-on behavior or feature availability.
+- User observations such as awareness gaps or missed associated sacred places remain hypotheses until visitor interviews, intercept surveys or credible datasets quantify them.
+- Every research finding must record source type, date, geography, method, sample size, confidence and limitations.
+- Distinguish facts, temple traditions, beliefs, local interpretations and contested accounts. Attribute rather than flatten.
+- Keep product requirements grounded in visitor needs: temple-specific depth, reviewed provenance, multilingual experience, optional location, phone-restriction-aware use and continuation before/after the visit.
 
 ## Final product principle
 
