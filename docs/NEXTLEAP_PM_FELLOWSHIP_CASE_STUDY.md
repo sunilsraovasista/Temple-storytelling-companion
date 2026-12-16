@@ -9,7 +9,7 @@
 **Problem space:** Visitors often reach a temple without an accessible, coherent understanding of its significance, documented history, traditions, architecture, symbols, and associated stories. Information is scattered across search, videos, books, websites and local guides, and it is not consistently structured for the specific temple or visitor context.  
 **Proposed solution:** A multilingual, temple-specific storytelling experience that people can use before a visit, near a temple only where device use is permitted, and after the visit. It combines short connected chapters, text and immersive audio, adjustable depth, optional location-aware suggestions, and offline access.  
 **Initial pilot hypothesis:** Kashi Vishwanath, Varanasi, subject to research, expert validation, applicable permissions and confirmation of temple rules.  
-**Initial language hypothesis:** Hindi and English.  
+**Initial story-content language pilot:** Hindi and English, subject to review. The interface supports 12 Indian languages; broader chapter translation is a separate editorial programme and must not be inferred from UI localisation.  
 **Product principle:** Technology should support understanding and appreciation, never distract from worship or violate temple rules.
 
 This document applies NextLeap's Product Manager Fellowship thinking sequence: business outcomes and systems thinking; discovery and user research; problem framing and ideation; validation and design; metrics and experimentation; PRD and roadmap; technical readiness and launch. It is a working case study, not a claim that discovery interviews or pilot validation have already happened.
