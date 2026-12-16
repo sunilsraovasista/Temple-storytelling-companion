@@ -185,7 +185,7 @@ export default function TempleDetailScreen() {
         <Text style={s.readerBody}>{chapterBody}</Text>
 
         <View style={s.claimsBlock}>
-          <Text style={s.sourcesTitle}>{t("storyOverview")}</Text>
+          <Text style={s.sourcesTitle}>{t("claimContext")}</Text>
           {selectedChapter.claimIds.map(claimId => {
             const claim = story.claims.find(item => item.id === claimId);
             if (!claim) return null;
