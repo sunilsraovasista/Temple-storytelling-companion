@@ -9,7 +9,7 @@
 **Problem space:** Visitors often reach a temple without an accessible, coherent understanding of its significance, documented history, traditions, architecture, symbols, and associated stories. Information is scattered across search, videos, books, websites and local guides, and it is not consistently structured for the specific temple or visitor context.  
 **Proposed solution:** A multilingual, temple-specific storytelling experience that people can use before a visit, near a temple only where device use is permitted, and after the visit. It combines short connected chapters, text and immersive audio, adjustable depth, optional location-aware suggestions, and offline access.  
 **Initial pilot hypothesis:** Kashi Vishwanath, Varanasi, subject to research, expert validation, applicable permissions and confirmation of temple rules.  
-**Language requirement:** Multilingual Indian-language coverage is a core requirement. Each temple and chapter must show its actual reviewed language availability; the product is not capped at two languages.  
+**Initial language hypothesis:** Hindi and English.  
 **Product principle:** Technology should support understanding and appreciation, never distract from worship or violate temple rules.
 
 This document applies NextLeap's Product Manager Fellowship thinking sequence: business outcomes and systems thinking; discovery and user research; problem framing and ideation; validation and design; metrics and experimentation; PRD and roadmap; technical readiness and launch. It is a working case study, not a claim that discovery interviews or pilot validation have already happened.
@@ -246,43 +246,54 @@ Do not use total Indian population, all religious visitors or app-store download
 
 ---
 
-# 3. Current visitor alternatives and discovery evidence
+# 3. Existing alternatives and experience principles
 
-Visitors currently piece together temple context through search, videos, books, websites, local guides, temple publications, signage, family and community knowledge. Research must establish which sources visitors trust, what remains difficult to understand, where language and accessibility gaps occur, and how people continue learning before and after a visit.
+## 3.1 Current ways visitors seek context
 
-## 3.1 Current information journey audit
+Visitors may use several existing approaches. This is a category-level problem framing, not a named-product comparison or verified teardown.
 
-| Current information path | What to understand | Research questions |
+| Existing approach | User value | Friction to validate |
 |---|---|---|
-| Search and public web pages | How visitors find basic temple context | Which queries do they use? How do they judge accuracy? |
-| Video and audio content | How visitors learn stories and traditions | Do they find the right temple and the right depth? Can they resume later? |
-| Books and published scholarship | How visitors seek deeper history and interpretation | Is the material accessible, current and understandable to the visitor? |
-| Local guides and temple volunteers | How visitors receive contextual explanation | Which questions are answered well? Where does availability vary? |
-| Temple signage and publications | What context is available on site | Which languages, locations and subjects are covered? |
-| Family and community knowledge | How traditions and stories are passed on | What is remembered, what differs by tradition, and what needs careful attribution? |
+| General web search and long-form video | Broad availability and diverse viewpoints | Fragmented context, uneven source quality, difficult resume and language fit |
+| Local guides and knowledgeable community members | Human interpretation, local nuance and questions | Availability, schedule, language and cost vary; digital should complement human expertise |
+| Maps and destination directories | Orientation, practical place details and nearby points | Often prioritise location and logistics over layered temple-specific explanation |
+| Devotional content services | Familiar spiritual material and devotional routines | A visitor may still need an organized story journey for a particular physical temple |
+| Standalone audio or heritage tours | Place-based narration and hands-free context | Coverage, language depth, offline availability and temple-rule-aware behavior need validation |
 
-## 3.2 Differentiation hypothesis
+Do not infer product quality, current feature coverage or market share from category descriptions. Conduct dated hands-on research only if it is explicitly commissioned.
 
-1. Temple-specific knowledge organized into connected, resumable chapters.
-2. Visible source provenance and clear distinction between documented history, religious tradition and local memory.
-3. Story depth and explanation style adapted to age and familiarity.
-4. Multilingual narration with language-specific review and pronunciation checks.
-5. Phone-restriction-aware design, pre-visit preparation and post-visit continuation.
-6. Optional location suggestions without forced tracking or automatic playback.
-7. Offline access and a clear content-correction process.
+## 3.2 Positioning and product hypotheses
 
-These are product hypotheses to validate with visitors and subject-matter reviewers.
+**Positioning:** A multilingual, temple-specific storytelling companion for India's temples, helping visitors understand history, significance, traditions, architecture and associated stories before and after a visit, and near the site only where permitted.
 
-## 3.3 Visitor journey audit checklist
+Product hypotheses to test:
+1. Temple-level depth and connected chapters are more useful than a generic nearby-attractions list.
+2. Clear separation of documented history, traditional accounts and religious beliefs increases trust.
+3. Source provenance and human review are necessary for responsible publication.
+4. Short, standard and deep story modes can support different levels of familiarity.
+5. Language selection and reviewed narration are more valuable than merely translating navigation labels.
+6. Pre-visit/offline preparation reduces pressure to use phones inside restricted areas.
+7. Optional location suggestions without automatic playback respect visitor intent.
+8. Post-visit continuation and saved progress make the journey coherent.
 
-- Can visitors explain why they chose a particular source?
-- Can they find temple-specific context without knowing specialist terms?
-- Do they distinguish historical claims from traditional accounts?
-- Which languages do they actually use when learning?
-- What information is missing before, during permitted use and after a visit?
-- How do visitors behave where phone use is restricted?
-- Can they save a story and resume it later?
-- What makes them trust, question or report a story?
+These are hypotheses, not validated superiority claims.
+
+## 3.3 Experience validation checklist
+
+During research, record date, app/site version, device and observed steps. Evaluate:
+- First-use onboarding and permission requests.
+- Manual search and temple discovery.
+- Temple profile information architecture.
+- Story/chapter structure and depth controls.
+- Language selection and actual content translation.
+- Audio controls, transcripts and playback reliability.
+- Offline availability and progress resume.
+- Location permission, trigger behavior and auto-play.
+- Accessibility, readability and phone-restriction guidance.
+- Trust signals, citations, corrections and editorial review.
+- Pricing/paywall placement, feedback and support.
+
+Use the evidence to validate user needs and acceptance criteria—not to reproduce third-party names or make unsubstantiated competitor claims.
 
 # 4. Problem framing
 
@@ -886,7 +897,7 @@ Do not place QR codes or promote phone use inside restricted temple areas.
 
 | Phase | Scope | Deliverables | Exit criteria |
 |---|---|---|---|
-| 0. Discovery | Interviews, survey, visitor information-journey audit, Kashi source and rule research | Research repository, personas, JTBD, opportunity map | Evidence-backed problem and target segment |
+| 0. Discovery | Interviews, survey, competitor teardown, Kashi source and rule research | Research repository, personas, JTBD, opportunity map | Evidence-backed problem and target segment |
 | 1. Content foundation | Temple schema, claims/sources, editorial workflow, sample chapters | CMS workflow and reviewed content set | Content can be reviewed, versioned and audited |
 | 2. MVP build | Search, profile, chapters, Hindi/English, text/audio, offline, feedback | End-to-end pilot app | Acceptance criteria and reliability checks pass |
 | 3. Pilot validation | Moderated tests and controlled release | Funnel, qualitative feedback, issue log | Meaningful completion and trust guardrails meet agreed thresholds |
@@ -897,7 +908,7 @@ Do not place QR codes or promote phone use inside restricted temple areas.
 
 | Weeks | Focus |
 |---|---|
-| 1–2 | User interviews, visitor information-journey audit, source discovery, pilot feasibility |
+| 1–2 | User interviews, competitor teardown, source discovery, pilot feasibility |
 | 3 | Synthesis, personas, JTBD, problem framing and opportunity sizing |
 | 4 | Solution concepts, prioritisation, user flows and prototype |
 | 5 | Usability testing and scope lock |
@@ -1017,47 +1028,17 @@ A credible NextLeap-style graduation project should include the evidence below, 
 
 ---
 
-# 16. Research evidence and editorial method
+# 16. Research integrity and evidence boundaries
 
-The first content set will use attributable, reviewable evidence. Research records must connect each public claim to a source, passage, source type, retrieval date, reviewer and approved language version.
+This case study is written from the approved product problem, stated observations, and hypotheses to validate. It intentionally contains no named third-party product comparisons, competitor names, or inspiration-brand claims.
 
-## 16.1 Source hierarchy
-
-1. Temple trust, temple authority and official temple publications where available.
-2. Government district, tourism, archaeology and cultural department records.
-3. Legislation, gazette notifications and official administrative records.
-4. Peer-reviewed scholarship, academic books and archival catalogues.
-5. Traditional texts, oral histories and local community accounts, clearly labelled as religious tradition or local memory and reviewed by qualified subject-matter experts.
-
-## 16.2 Editorial controls
-
-- Every factual statement has one or more source records.
-- Religious belief and traditional narratives are attributed as tradition, not presented as independently verified historical events.
-- Conflicting dates or claims are withheld from public chapters until resolved.
-- Translations are separate versioned assets and require language review.
-- Audio must match the approved text version.
-- AI may help organise research or prepare draft language; it cannot invent sources, decide religious authority or publish unreviewed content.
-- Critical corrections can pause or unpublish a chapter.
-
-## 16.3 Initial Kashi research sources
-
-- District Varanasi, Government of Uttar Pradesh — [Shree Kashi Vishvanath Temple](https://varanasi.nic.in/tourist-place/shri-kashi-vishwanath-temple/).
-- Kashi Official Web Portal — [Shri Kashi Vishwanath](https://www.darshan.kashi.gov.in/listing-details/shri-kashi-vishwanath).
-- Government of India, Ministry of Culture — [Rajya Sabha answer on the Kashi Vishwanath Corridor](https://sansad.in/getFile/annex/256/AU172.pdf?source=pqars#page=1).
-- UNESCO World Heritage Centre — [Iconic Riverfront of the Historic City of Varanasi](https://whc.unesco.org/en/tentativelists/6526/).
-
-The present structure's construction date is not used in the first story draft because official pages surfaced during research give differing dates. That claim remains in the editorial research queue until reconciled.
+- Product behavior, feature quality, audience reach, market share, pricing and user outcomes must not be stated as facts without current, dated, verifiable evidence.
+- Public descriptions are not proof of hands-on behavior or feature availability.
+- User observations such as awareness gaps or missed associated sacred places remain hypotheses until visitor interviews, intercept surveys or credible datasets quantify them.
+- Every research finding must record source type, date, geography, method, sample size, confidence and limitations.
+- Distinguish facts, temple traditions, beliefs, local interpretations and contested accounts. Attribute rather than flatten.
+- Keep product requirements grounded in visitor needs: temple-specific depth, reviewed provenance, multilingual experience, optional location, phone-restriction-aware use and continuation before/after the visit.
 
 ## Final product principle
 
 Technology should help people understand and appreciate India's temples. It must not distract from worship, violate temple rules or replace the lived spiritual experience.
-
-
-## Implementation evidence — 15 Dec 2026
-
-The first working mobile vertical slice is available for review in [PR #1](https://github.com/sunilsraovasista/Temple-storytelling-companion/pull/1). It includes manual temple search, region filtering, temple profiles, three source-linked Kashi research-preview chapters, claim classification, a 14-language selector with pending translations clearly marked, user-triggered device text-to-speech and local offline chapter saving.
-
-CI passed Expo package compatibility, Expo Doctor, TypeScript, story source/claim/language validation and Android bundle export.
-
-### Release boundary
-The Kashi text remains a research preview pending independent subject, cultural and language review. Location/proximity, recorded human narration, reviewed translations beyond the current English/Hindi preview, a full editorial CMS, temple-authority permissions and production content operations are not yet implemented. A passing CI run validates this code slice only; it is not a public launch or temple approval.
