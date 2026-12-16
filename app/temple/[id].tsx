@@ -137,7 +137,7 @@ export default function TempleDetailScreen() {
         setIsSaved(true);
       }
     } catch {
-      Alert.alert(t("saveFailed"), t("deviceVoiceNote"));
+      Alert.alert("Could not save this chapter", "Check available device storage and try again.");
     } finally {
       setSaving(false);
     }
@@ -147,7 +147,7 @@ export default function TempleDetailScreen() {
     try {
       await Linking.openURL(url);
     } catch {
-      Alert.alert(t("sources"), t("back"));
+      Alert.alert("Could not open source", "Please try opening this source in your browser.");
     }
   }
 
