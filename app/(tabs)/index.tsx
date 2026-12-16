@@ -48,7 +48,7 @@ export default function HomeScreen() {
 
     <SectionTitle title={t("stories")} action={search||region?t("seeAll"):t("exploreAll")} onAction={reset}/>
     {filteredTemples.length>0?<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingRight:20}}>
-      {filteredTemples.filter(temple=>temple.featured).map(temple=><Pressable key={temple.id} onPress={()=>router.push(`/temple/${temple.id}`)} style={s.templeCard}><TempleArtwork image={temple.image} style={s.templeImage} iconSize={24}/><Text style={s.templePlace}>{temple.place}</Text><Text style={s.templeName}>{temple.name}</Text><Text style={s.templeTag}>{temple.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{temple.category}</Text><Text style={s.metaText}>· {temple.duration}</Text></View></Pressable>)}
+      {filteredTemples.map(temple=><Pressable key={temple.id} onPress={()=>router.push(`/temple/${temple.id}`)} style={s.templeCard}><TempleArtwork image={temple.image} style={s.templeImage} iconSize={24}/><Text style={s.templePlace}>{temple.place}</Text><Text style={s.templeName}>{temple.name}</Text><Text style={s.templeTag}>{temple.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{temple.category}</Text><Text style={s.metaText}>· {temple.duration}</Text></View></Pressable>)}
     </ScrollView>:<View style={s.empty}><Text style={s.emptyTitle}>{t("noMatches")}</Text><Text style={s.emptyText}>{t("noMatchesHint")}</Text><Pressable accessibilityRole="button" onPress={reset}><Text style={s.clear}>{t("seeAll")}</Text></Pressable></View>}
 
     <SectionTitle title={t("regions")}/>
