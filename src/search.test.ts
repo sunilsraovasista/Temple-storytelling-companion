@@ -9,7 +9,7 @@ test("search matches temple name and place", () => {
 });
 
 test("region and search filters combine", () => {
-  const results = filterTemples(temples, "temple", "North India");
+  const results = filterTemples(temples, "Kashi", "North India");
   assert.ok(results.length > 0);
   assert.ok(results.every(temple => temple.region === "North India"));
 });
