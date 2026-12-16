@@ -70,7 +70,7 @@ export default function ExploreScreen() {
             <Text style={s.desc}>{temple.tagline}</Text>
             <View style={s.metaRow}>
               <Text style={s.category}>{temple.category}</Text>
-              <Text style={s.status}>{temple.contentStatus==="research_preview"?t("previewOnly"):"Story in research"}</Text>
+              <Text style={s.status}>{temple.contentStatus==="research_preview"?t("previewOnly") :t("researchPreview")}</Text>
             </View>
           </View>
           <Ionicons name="chevron-forward" size={18} color={COLORS.muted}/>
