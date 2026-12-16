@@ -8,8 +8,11 @@ import { temples } from "../../src/data/temples";
 import { storiesByTemple, languageOptions, type StoryLanguageCode } from "../../src/data/storyContent";
 import { TempleArtwork } from "../../src/components/TempleArtwork";
 import { isStorySaved, removeSavedStory, saveStory } from "../../src/storage/savedStories";
+import { getSavedTempleIds, setTempleSaved } from "../../src/saved";
+import { useLocale } from "../../src/i18n";
 
 export default function TempleDetailScreen() {
+  const { language: interfaceLanguage, t } = useLocale();
   const params = useLocalSearchParams<{ id: string; chapter?: string }>();
   const temple = temples.find(item => item.id === params.id);
   const story = temple ? storiesByTemple[temple.id] : undefined;
@@ -20,10 +23,24 @@ export default function TempleDetailScreen() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [isTempleSaved, setIsTempleSaved] = useState(false);
+  const [savingTemple, setSavingTemple] = useState(false);
 
   useEffect(() => {
     if (typeof params.chapter === "string") setSelectedChapterId(params.chapter);
   }, [params.chapter]);
+
+  useEffect(() => {
+    const preferred = interfaceLanguage as StoryLanguageCode;
+    if (selectedChapter?.body[preferred]) setLanguage(preferred);
+  }, [interfaceLanguage, selectedChapter?.id]);
+
+  useEffect(() => {
+    if (!temple) return;
+    let active = true;
+    getSavedTempleIds().then(ids => { if (active) setIsTempleSaved(ids.includes(temple.id)); });
+    return () => { active = false; };
+  }, [temple?.id]);
 
   const selectedChapter = useMemo(
     () => story?.chapters.find(chapter => chapter.id === selectedChapterId),
@@ -83,6 +100,19 @@ export default function TempleDetailScreen() {
         Alert.alert("Read aloud unavailable", "Your device may not have a voice installed for this language. You can still read the saved text.");
       },
     });
+  }
+
+  async function toggleTempleSaved() {
+    if (!temple || savingTemple) return;
+    setSavingTemple(true);
+    try {
+      const next = await setTempleSaved(temple.id, !isTempleSaved);
+      setIsTempleSaved(next.includes(temple.id));
+    } catch {
+      Alert.alert(t("saved"), t("saveFailed"));
+    } finally {
+      setSavingTemple(false);
+    }
   }
 
   async function toggleSaved() {
@@ -226,6 +256,10 @@ export default function TempleDetailScreen() {
 
       <View style={s.body}>
         <Text style={s.tagline}>{temple.tagline}</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{selected:isTempleSaved,disabled:savingTemple}} disabled={savingTemple} onPress={toggleTempleSaved} style={s.templeSaveButton}>
+          {savingTemple?<ActivityIndicator color={COLORS.ink}/>:<Ionicons name={isTempleSaved?"bookmark":"bookmark-outline"} size={17} color={COLORS.ink}/>}
+          <Text style={s.templeSaveText}>{isTempleSaved?t("removeSavedStory"):t("saveStory")}</Text>
+        </Pressable>
         <Text style={s.paragraph}>Explore this temple's story before your visit, continue afterwards, and follow the site's rules about phone use. Location permission is not required to search or read.</Text>
 
         {story ? (
@@ -309,6 +343,7 @@ const s=StyleSheet.create({
   location:{fontSize:12,color:"#fff",marginTop:7},
   body:{padding:20},
   tagline:{fontSize:21,lineHeight:28,fontWeight:"700",color:COLORS.ink},
+  templeSaveButton:{alignSelf:"flex-start",flexDirection:"row",alignItems:"center",gap:8,paddingHorizontal:14,paddingVertical:10,borderRadius:22,borderWidth:1,borderColor:COLORS.line,backgroundColor:COLORS.card,marginTop:12},templeSaveText:{fontSize:12,fontWeight:"700",color:COLORS.ink},
   paragraph:{fontSize:13,lineHeight:21,color:COLORS.muted,marginTop:12},
   notice:{flexDirection:"row",gap:9,padding:14,backgroundColor:"#EEF1E9",borderRadius:13,marginTop:17},
   noticeTitle:{fontSize:12,fontWeight:"800",color:"#53634A",marginBottom:4},
