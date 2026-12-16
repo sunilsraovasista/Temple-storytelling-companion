@@ -31,3 +31,7 @@ jobs:
         run: npm test
       - name: Android bundle export
         run: npx expo export --platform android
+      - name: iOS bundle export
+        run: npx expo export --platform ios
+      - name: Web bundle export
+        run: npx expo export --platform web
