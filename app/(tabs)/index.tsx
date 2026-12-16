@@ -6,6 +6,7 @@ import { COLORS } from "../../src/theme";
 import { temples } from "../../src/data/temples";
 import { TempleArtwork } from "../../src/components/TempleArtwork";
 import { useLocale } from "../../src/i18n";
+import { filterTemples } from "../../src/search";
 
 function SectionTitle({title, action, onAction}: {title:string; action?:string; onAction?:()=>void}) {
   return <View style={s.sectionHead}><Text style={s.sectionTitle}>{title}</Text>{action&&onAction?<Pressable accessibilityRole="button" onPress={onAction}><Text style={s.action}>{action}</Text></Pressable>:action?<Text style={s.action}>{action}</Text>:null}</View>;
@@ -15,14 +16,7 @@ export default function HomeScreen() {
   const { t } = useLocale();
   const [search,setSearch] = useState("");
   const [region,setRegion] = useState<string|null>(null);
-  const filteredTemples = useMemo(() => {
-    const term = search.trim().toLocaleLowerCase();
-    return temples.filter(temple => {
-      const matchesRegion = !region || temple.region === region;
-      const matchesSearch = !term || [temple.name,temple.place,temple.tagline,temple.category,temple.region].some(value => value.toLocaleLowerCase().includes(term));
-      return matchesRegion && matchesSearch;
-    });
-  },[search,region]);
+  const filteredTemples = useMemo(() => filterTemples(temples,search,region),[search,region]);
   const featuredTemple = filteredTemples.find(temple => temple.featured) ?? filteredTemples[0];
   const reset = () => { setSearch(""); setRegion(null); };
 
