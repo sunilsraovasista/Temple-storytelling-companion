@@ -54,7 +54,7 @@ export default function SavedScreen() {
     <ScrollView style={s.screen} contentContainerStyle={s.content}>
       <Text style={s.kicker}>{t("saved").toUpperCase()}</Text>
       <Text style={s.title}>{t("saved")}</Text>
-      <Text style={s.sub}>{t("savedHint")}</Text>
+      <Text style={s.sub}>{t("savedLibraryHint")}</Text>
 
       {loading ? <ActivityIndicator color={COLORS.saffron} style={{marginTop:35}}/> : null}
 
@@ -62,7 +62,7 @@ export default function SavedScreen() {
         <View style={s.empty}>
           <View style={s.icon}><Ionicons name="bookmark-outline" size={28} color={COLORS.saffron}/></View>
           <Text style={s.emptyTitle}>{t("emptySaved")}</Text>
-          <Text style={s.emptySub}>{t("savedHint")}</Text>
+          <Text style={s.emptySub}>{t("savedLibraryHint")}</Text>
           <Pressable style={s.explore} onPress={() => router.push("/(tabs)/explore")}>
             <Text style={s.exploreText}>{t("exploreAll")}</Text>
             <Ionicons name="arrow-forward" size={16} color="#FFFFFF"/>
