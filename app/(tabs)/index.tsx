@@ -44,7 +44,7 @@ export default function HomeScreen() {
       <View style={s.heroContent}><Text style={s.heroTag}>{t("begin").toUpperCase()}</Text><Text style={s.heroTitle}>{featuredTemple.name}</Text><Text style={s.heroSub}>{featuredTemple.tagline}</Text><View style={s.heroButton}><Text style={s.heroButtonText}>{t("explore")}</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></View></View>
     </Pressable>:null}
 
-    {!search.trim()&&!region&&temples.some(temple=>temple.id==="kashi")?<><SectionTitle title={t("begin")}/><Pressable style={s.continueCard} onPress={()=>router.push("/temple/kashi")}><View style={s.playCircle}><Ionicons name="book-outline" size={18} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>{t("kashi")}</Text><Text style={s.cardSub}>{t("chapter2")}</Text></View><Ionicons name="arrow-forward" size={17} color={COLORS.saffron}/></Pressable></>:null}
+    {!search.trim()&&!region&&temples.some(temple=>temple.id==="kashi")?<><SectionTitle title={t("begin")}/><Pressable style={s.continueCard} onPress={()=>router.push("/temple/kashi")}><View style={s.playCircle}><Ionicons name="book-outline" size={18} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>{t("kashi")}</Text><Text style={s.cardSub}>{t("storyOverview")}</Text></View><Ionicons name="arrow-forward" size={17} color={COLORS.saffron}/></Pressable></>:null}
 
     <SectionTitle title={t("stories")} action={search||region?t("seeAll"):t("exploreAll")} onAction={reset}/>
     {filteredTemples.length>0?<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:14,paddingRight:20}}>
