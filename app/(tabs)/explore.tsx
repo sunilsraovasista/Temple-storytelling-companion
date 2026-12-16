@@ -5,10 +5,13 @@ import { router, useLocalSearchParams } from "expo-router";
 import { COLORS } from "../../src/theme";
 import { temples } from "../../src/data/temples";
 import { TempleArtwork } from "../../src/components/TempleArtwork";
+import { useLocale } from "../../src/i18n";
 
-const regions = ["North India", "South India", "East India", "West India", "Central India"];
+const regions = [...new Set(temples.map(temple=>temple.region))];
+const regionText = (region:string,t:(key:any)=>string) => region==="North India"?t("northRegion"):region==="South India"?t("southRegion"):region;
 
 export default function ExploreScreen() {
+  const { t } = useLocale();
   const params = useLocalSearchParams<{ region?: string }>();
   const [query, setQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string | null>(params.region ?? null);
@@ -18,79 +21,68 @@ export default function ExploreScreen() {
   }, [params.region]);
 
   const results = useMemo(() => {
-    const term = query.trim().toLowerCase();
+    const term = query.trim().toLocaleLowerCase();
     return temples.filter(temple => {
       const matchesRegion = !selectedRegion || temple.region === selectedRegion;
       const matchesQuery = !term || [
-        temple.name,
-        temple.place,
-        temple.tagline,
-        temple.category,
-        temple.region,
-      ].some(value => value.toLowerCase().includes(term));
+        temple.name, temple.place, temple.tagline, temple.category, temple.region,
+      ].some(value => value.toLocaleLowerCase().includes(term));
       return matchesRegion && matchesQuery;
     });
   }, [query, selectedRegion]);
 
+  const clear = () => { setQuery(""); setSelectedRegion(null); };
+
   return (
     <ScrollView style={s.screen} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-      <Text style={s.kicker}>A LAND OF LIVING STORIES</Text>
-      <Text style={s.title}>Explore India</Text>
-      <Text style={s.sub}>Find a temple story by name, place or region. You can search without sharing your location.</Text>
+      <Text style={s.kicker}>{t("begin").toUpperCase()}</Text>
+      <Text style={s.title}>{t("exploreTab")}</Text>
+      <Text style={s.sub}>{t("intro")}</Text>
 
       <View style={s.search}>
         <Ionicons name="search" size={18} color={COLORS.muted}/>
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder="Search temples, cities or stories"
-          placeholderTextColor={COLORS.muted}
-          style={s.searchInput}
-          returnKeyType="search"
-        />
-        {query.length > 0 ? <Pressable onPress={() => setQuery("")}><Ionicons name="close-circle" size={18} color={COLORS.muted}/></Pressable> : null}
+        <TextInput accessibilityLabel={t("search")} value={query} onChangeText={setQuery} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={s.searchInput} returnKeyType="search"/>
+        {query.length>0?<Pressable accessibilityRole="button" accessibilityLabel={t("seeAll")} onPress={()=>setQuery("")}><Ionicons name="close-circle" size={18} color={COLORS.muted}/></Pressable>:null}
       </View>
 
-      <Text style={s.heading}>Choose a region</Text>
+      <Text style={s.heading}>{t("regions")}</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.regionList}>
-        <Pressable onPress={() => setSelectedRegion(null)} style={[s.regionChip, !selectedRegion && s.regionChipActive]}>
-          <Text style={[s.regionChipText, !selectedRegion && s.regionChipTextActive]}>All regions</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{selected:!selectedRegion}} onPress={()=>setSelectedRegion(null)} style={[s.regionChip,!selectedRegion&&s.regionChipActive]}>
+          <Text style={[s.regionChipText,!selectedRegion&&s.regionChipTextActive]}>{t("seeAll")}</Text>
         </Pressable>
-        {regions.map(region => (
-          <Pressable key={region} onPress={() => setSelectedRegion(selectedRegion === region ? null : region)} style={[s.regionChip, selectedRegion === region && s.regionChipActive]}>
-            <Text style={[s.regionChipText, selectedRegion === region && s.regionChipTextActive]}>{region}</Text>
+        {regions.map(region=>(
+          <Pressable key={region} accessibilityRole="button" accessibilityState={{selected:selectedRegion===region}} onPress={()=>setSelectedRegion(selectedRegion===region?null:region)} style={[s.regionChip,selectedRegion===region&&s.regionChipActive]}>
+            <Text style={[s.regionChipText,selectedRegion===region&&s.regionChipTextActive]}>{regionText(region,t)}</Text>
           </Pressable>
         ))}
       </ScrollView>
 
       <View style={s.resultsHeader}>
-        <Text style={s.heading}>Temple stories</Text>
-        <Text style={s.resultCount}>{results.length} places</Text>
+        <Text style={s.heading}>{t("stories")}</Text>
+        <Text style={s.resultCount}>{results.length}</Text>
       </View>
-      {results.map(temple => (
-        <Pressable key={temple.id} onPress={() => router.push(`/temple/${temple.id}`)} style={s.temple}>
+      {results.map(temple=>(
+        <Pressable key={temple.id} accessibilityRole="button" accessibilityLabel={`${temple.name}, ${temple.place}`} onPress={()=>router.push(`/temple/${temple.id}`)} style={s.temple}>
           <TempleArtwork image={temple.image} style={s.image} iconSize={25}/>
-          <View style={{flex:1}}>
+          <View style={{flex:1,minWidth:0}}>
             <Text style={s.place}>{temple.place}</Text>
             <Text style={s.name}>{temple.name}</Text>
             <Text style={s.desc}>{temple.tagline}</Text>
             <View style={s.metaRow}>
               <Text style={s.category}>{temple.category}</Text>
-              <Text style={s.status}>{temple.contentStatus === "research_preview" ? "Research preview" : "Story in research"}</Text>
+              <Text style={s.status}>{temple.contentStatus==="research_preview"?t("previewOnly"):"Story in research"}</Text>
             </View>
           </View>
           <Ionicons name="chevron-forward" size={18} color={COLORS.muted}/>
         </Pressable>
       ))}
-      {results.length === 0 ? (
-        <View style={s.empty}>
-          <Ionicons name="search-outline" size={28} color={COLORS.saffron}/>
-          <Text style={s.emptyTitle}>No story found</Text>
-          <Text style={s.emptyText}>Try another temple name, city or region.</Text>
-          <Pressable onPress={() => { setQuery(""); setSelectedRegion(null); }}><Text style={s.clear}>Clear search</Text></Pressable>
-        </View>
-      ) : null}
-      <Text style={s.footer}>Stories are published only after source and subject review. More temples and languages are being prepared.</Text>
+      {results.length===0?<View style={s.empty}>
+        <Ionicons name="search-outline" size={28} color={COLORS.saffron}/>
+        <Text style={s.emptyTitle}>{t("noMatches")}</Text>
+        <Text style={s.emptyText}>{t("noMatchesHint")}</Text>
+        <Pressable accessibilityRole="button" onPress={clear}><Text style={s.clear}>{t("seeAll")}</Text></Pressable>
+      </View>:null}
+      <Text style={s.footer}>{t("previewOnly")}</Text>
     </ScrollView>
   );
 }
@@ -112,16 +104,16 @@ const s=StyleSheet.create({
   resultsHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
   resultCount:{fontSize:11,color:COLORS.muted,marginTop:27,marginBottom:13},
   temple:{flexDirection:"row",gap:12,backgroundColor:COLORS.card,borderRadius:16,padding:10,marginBottom:10,borderWidth:1,borderColor:COLORS.line,alignItems:"center"},
-  image:{width:88,height:92,borderRadius:11,backgroundColor:COLORS.saffronLight},
-  place:{fontSize:10,color:COLORS.muted,marginTop:2},
-  name:{fontSize:14,fontWeight:"700",color:COLORS.ink,marginTop:4},
-  desc:{fontSize:11,color:COLORS.muted,marginTop:4,lineHeight:16},
-  metaRow:{flexDirection:"row",flexWrap:"wrap",gap:6,marginTop:7},
-  category:{fontSize:9,color:COLORS.saffron,fontWeight:"700"},
-  status:{fontSize:9,color:COLORS.green,fontWeight:"700"},
-  empty:{alignItems:"center",padding:28,backgroundColor:COLORS.card,borderRadius:16,marginTop:10},
-  emptyTitle:{fontSize:15,fontWeight:"700",color:COLORS.ink,marginTop:10},
-  emptyText:{fontSize:12,color:COLORS.muted,marginTop:5,textAlign:"center"},
-  clear:{fontSize:12,color:COLORS.saffron,fontWeight:"700",marginTop:14},
-  footer:{fontSize:10,lineHeight:16,color:COLORS.muted,textAlign:"center",marginTop:25},
+  image:{width:88,height:88,borderRadius:11,backgroundColor:COLORS.saffronLight},
+  place:{fontSize:10,color:COLORS.muted,marginTop:4},
+  name:{fontSize:15,fontWeight:"700",color:COLORS.ink,marginTop:3},
+  desc:{fontSize:11,color:COLORS.muted,lineHeight:16,marginTop:4},
+  metaRow:{flexDirection:"row",flexWrap:"wrap",gap:8,marginTop:7},
+  category:{fontSize:10,color:COLORS.saffron,fontWeight:"700"},
+  status:{fontSize:10,color:COLORS.muted},
+  empty:{backgroundColor:COLORS.card,borderRadius:16,borderWidth:1,borderColor:COLORS.line,padding:20,alignItems:"center"},
+  emptyTitle:{fontSize:14,fontWeight:"700",color:COLORS.ink,marginTop:9},
+  emptyText:{fontSize:12,lineHeight:18,color:COLORS.muted,textAlign:"center",marginTop:6},
+  clear:{fontSize:12,color:COLORS.saffron,fontWeight:"700",marginTop:12},
+  footer:{fontSize:10,lineHeight:16,color:COLORS.muted,textAlign:"center",marginTop:18}
 });
