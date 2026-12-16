@@ -80,7 +80,7 @@ export default function SavedScreen() {
                 <Text style={s.temple}>{temple.place}</Text>
                 <Text style={s.chapter}>{temple.name}</Text>
                 <Text style={s.meta}>{temple.category} · {temple.contentStatus.replaceAll("_"," ")}</Text>
-                <Text style={s.open}>Open story <Ionicons name="arrow-forward" size={12}/></Text>
+                <Text style={s.open}>{t("openStory")} <Ionicons name="arrow-forward" size={12}/></Text>
               </View>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={t("removeSavedStory")} onPress={()=>removeTemple(temple.id)} hitSlop={10} style={s.remove}>
@@ -98,7 +98,7 @@ export default function SavedScreen() {
               <Text style={s.temple}>{story.templeName}</Text>
               <Text style={s.chapter}>{story.chapterTitle}</Text>
               <Text style={s.meta}>{story.language.toUpperCase()} · Saved {new Date(story.savedAt).toLocaleDateString()}</Text>
-              <Text style={s.open}>Open chapter <Ionicons name="arrow-forward" size={12}/></Text>
+              <Text style={s.open}>{t("openChapter")} <Ionicons name="arrow-forward" size={12}/></Text>
             </Pressable>
             <Pressable accessibilityRole="button" onPress={() => removeChapter(story.id)} hitSlop={10} style={s.remove}>
               <Ionicons name="trash-outline" size={17} color={COLORS.muted}/>
