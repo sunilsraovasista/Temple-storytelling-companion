@@ -6,8 +6,9 @@ import { COLORS } from "../../src/theme";
 import { temples } from "../../src/data/temples";
 import { TempleArtwork } from "../../src/components/TempleArtwork";
 import { useLocale } from "../../src/i18n";
+import { filterTemples, getTempleRegions } from "../../src/search";
 
-const regions = [...new Set(temples.map(temple=>temple.region))];
+const regions = getTempleRegions(temples);
 const regionText = (region:string,t:(key:any)=>string) => region==="North India"?t("northRegion"):region==="South India"?t("southRegion"):region;
 
 export default function ExploreScreen() {
@@ -20,16 +21,7 @@ export default function ExploreScreen() {
     setSelectedRegion(params.region ?? null);
   }, [params.region]);
 
-  const results = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase();
-    return temples.filter(temple => {
-      const matchesRegion = !selectedRegion || temple.region === selectedRegion;
-      const matchesQuery = !term || [
-        temple.name, temple.place, temple.tagline, temple.category, temple.region,
-      ].some(value => value.toLocaleLowerCase().includes(term));
-      return matchesRegion && matchesQuery;
-    });
-  }, [query, selectedRegion]);
+  const results = useMemo(() => filterTemples(temples,query,selectedRegion),[query,selectedRegion]);
 
   const clear = () => { setQuery(""); setSelectedRegion(null); };
 
