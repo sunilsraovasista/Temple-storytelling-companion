@@ -51,6 +51,7 @@ This build combines source-linked Kashi research-preview chapters and offline ch
 ## Automated checks
 
 - Story-content unit tests using Node test runner.
+- Shared Home/Explore search and region-filter tests for temple name, place, combined filters and no-result behavior.
 - Expo dependency compatibility check.
 - Expo Doctor.
 - TypeScript typecheck.
