@@ -17,7 +17,7 @@ export default function ExploreScreen() {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(params.region ?? null);
 
   useEffect(() => {
-    if (params.region) setSelectedRegion(params.region);
+    setSelectedRegion(params.region ?? null);
   }, [params.region]);
 
   const results = useMemo(() => {
