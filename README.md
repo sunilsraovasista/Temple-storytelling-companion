@@ -33,13 +33,18 @@ This is **not primarily a temple-discovery directory or puja-booking app**. The 
 - [Open questions](docs/OPEN_QUESTIONS.md)
 
 ## Current implementation
-- Home and Explore journeys link to temple profiles; search works by temple, place, category and region without location permission.
+- Home and Explore journeys link to source-reviewed temple profiles; sample search works by temple, place, category and region without location permission.
 - Kashi has three source-linked research-preview chapters in English and Hindi.
-- The language selector is built for 14 Indian languages. Only English and Hindi chapter drafts are currently available; other translations remain visibly pending review.
+- Interface navigation and controls support 12 Indian languages with a saved UI-language preference. The story reader has a separate content-language selector; only English and Hindi chapter drafts are currently available, and other translations remain visibly pending review.
 - Chapters support device text-to-speech on user request; audio never auto-plays.
-- Saved chapter text is stored locally for offline reading. This does not download a recorded audio file.
+- Saved chapter text and saved temple stories are stored locally on this device. Chapter text can be reopened offline; this does not download a recorded audio file.
 - Mantralayam and the Hampi-related temple stories remain in research; no placeholder text is presented as verified history.
 - Kashi content is explicitly marked as a research preview pending independent subject, cultural and language review.
 
 ## Release boundary
 This is a working product slice, not a public launch. Proximity/location, approved human narration, reviewed translations, a full editorial CMS, temple permissions and production content operations remain open. Do not use on-site where device use is restricted.
+
+
+## QA evidence
+- [User journey QA checklist](docs/USER_JOURNEY_QA.md)
+- [Release readiness gates](docs/RELEASE_READINESS.md)
