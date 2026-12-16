@@ -20,7 +20,7 @@ export default function HomeScreen() {
   return <ScrollView style={s.screen} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
     <View style={s.top}><View><Text style={s.eyebrow}>YOUR STORY JOURNEY</Text><Text style={s.greeting}>{t("namaste")} <Text style={s.wave}>🙏</Text></Text></View><Pressable accessibilityRole="button" accessibilityLabel={t("profileTab")} onPress={()=>router.push("/profile")} style={s.avatar}><Ionicons name="person-outline" size={21} color={COLORS.ink}/></Pressable></View>
     <Text style={s.intro}>{t("intro")}</Text>
-    <View style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><TextInput accessibilityLabel={t("search")} value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={s.searchInput}/>{search.length>0?<Pressable onPress={()=>setSearch("")} accessibilityLabel="Clear search"><Ionicons name="close-circle" size={18} color={COLORS.muted}/></Pressable>:null}</View>
+    <View style={s.search}><Ionicons name="search" size={19} color={COLORS.muted}/><TextInput accessibilityLabel={t("search")} value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={s.searchInput}/>{search.length>0?<Pressable onPress={()=>setSearch("")} accessibilityLabel={t("seeAll")}><Ionicons name="close-circle" size={18} color={COLORS.muted}/></Pressable>:null}</View>
     {featuredTemple?<View style={s.hero}>
       <Image source={{uri: featuredTemple.image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
@@ -31,9 +31,9 @@ export default function HomeScreen() {
       {filteredTemples.map(t=><Pressable key={t.id} onPress={() => router.push(`/temple/${t.id}`)} style={s.templeCard}><Image source={{uri:t.image}} style={s.templeImage}/><Text style={s.templePlace}>{t.place}</Text><Text style={s.templeName}>{t.name}</Text><Text style={s.templeTag}>{t.tagline}</Text><View style={s.meta}><Text style={s.metaText}>{t.category}</Text><Text style={s.metaText}>· {t.duration}</Text></View></Pressable>)}
     </ScrollView>
     {filteredTemples.length===0?<Text style={s.empty}>No temple story previews match this search and region yet. Clear the filters to see the current sample set.</Text>:null}
-    <SectionTitle title={t("regions")} action="Reset" onAction={()=>{setRegionFilter(null);setSearch("")}}/>
+    <SectionTitle title={t("regions")} action={t("seeAll")} onAction={()=>{setRegionFilter(null);setSearch("")}}/>
     <View style={s.regionGrid}>{([{key:"north",label:t("northRegion"),icon:"🏔️"},{key:"south",label:t("southRegion"),icon:"🪷"},{key:"east",label:t("eastRegion"),icon:"🌿"},{key:"west",label:t("westRegion"),icon:"🛕"}] as const).map(item=><Pressable key={item.key} accessibilityRole="button" accessibilityState={{selected:regionFilter===item.key}} onPress={()=>setRegionFilter(current=>current===item.key?null:item.key)} style={[s.region,regionFilter===item.key&&s.regionSelected]}><Text style={s.regionIcon}>{item.icon}</Text><Text style={s.regionText}>{item.label}</Text><Ionicons name={regionFilter===item.key?"checkmark-circle":"arrow-forward"} size={15} color={COLORS.saffron}/></Pressable>)}</View>
-    <Text style={s.footer}>Sample story previews only · publication depends on research, review and temple rules.</Text>
+    <Text style={s.footer}>{t("previewOnly")}</Text>
   </ScrollView>;
 }
 const s=StyleSheet.create({
