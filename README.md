@@ -27,6 +27,7 @@ This is **not primarily a temple-discovery directory or puja-booking app**. The 
 - [Product vision](docs/PRODUCT_VISION.md)
 - [User journeys](docs/USER_JOURNEYS.md)
 - [Visitor research plan](docs/USER_RESEARCH.md)
+- [Competitor landscape](docs/COMPETITOR_ANALYSIS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Content governance](docs/CONTENT_GOVERNANCE.md)
 - [MVP roadmap](docs/ROADMAP.md)
