@@ -31,6 +31,11 @@ This is **not primarily a temple-discovery directory or puja-booking app**. The 
 - [Content governance](docs/CONTENT_GOVERNANCE.md)
 - [MVP roadmap](docs/ROADMAP.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
+- [Founder brief](docs/FOUNDER_BRIEF.md)
+- [Founder outreach](docs/FOUNDER_OUTREACH.md)
+- [LinkedIn launch pack](docs/LINKEDIN_LAUNCH_PACK.md)
+- [Product metrics and pilot measurement](docs/PRODUCT_METRICS.md)
+- [3-minute demo script](docs/DEMO_SCRIPT.md)
 
 ## Inspiration and research references
 The Temple Girl; AppsForBharat / Sri Mandir; Dex by Headout; MyAudioTour; DigiTour; Paryatan – Kashi; Spotstream; Devomsa; Katha.
@@ -40,6 +45,6 @@ These are research references only, not partnerships or endorsements. Competitor
 ## Current implementation status
 The repository contains an Expo SDK 54 / React Native application foundation with Home, Explore, Saved, Profile and temple-detail screens. The Home and Explore search entry points now open a local catalogue search that matches temple name, place, category and tagline. Featured temple cards navigate to their story overview.
 
-The following remain planned or incomplete: reviewed temple-specific chapter content, functional chapter reading, audio narration/playback, language switching, persistent saved stories, offline downloads, optional proximity suggestions, content reporting and an editorial review/publishing workflow. Some visible controls are still presentation placeholders. The current three-temple catalogue and chapter outlines are illustrative prototype data, not a complete or source-reviewed directory or approved factual storytelling content.
+The following remain planned or incomplete: reviewed temple-specific chapter content, a complete published reading experience, audio narration/playback, language switching, persistent saved stories, offline downloads, optional proximity suggestions, content reporting and an editorial review/publishing workflow. Some visible controls are still presentation placeholders. The current three-temple catalogue and chapter outlines and the chapter-reader screen are illustrative prototype structures, not a complete or source-reviewed directory or approved factual storytelling content.
 
 No temple authority permission, partnership, on-site phone-use approval or production deployment is implied by this repository.
