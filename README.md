@@ -31,6 +31,11 @@ This is **not primarily a temple-discovery directory or puja-booking app**. The 
 - [Content governance](docs/CONTENT_GOVERNANCE.md)
 - [MVP roadmap](docs/ROADMAP.md)
 - [Open questions](docs/OPEN_QUESTIONS.md)
+- [Founder brief](docs/FOUNDER_BRIEF.md)
+- [Founder outreach](docs/FOUNDER_OUTREACH.md)
+- [LinkedIn launch pack](docs/LINKEDIN_LAUNCH_PACK.md)
+- [Product metrics and pilot measurement](docs/PRODUCT_METRICS.md)
+- [3-minute demo script](docs/DEMO_SCRIPT.md)
 
 ## Current implementation
 - Home and Explore journeys link to source-reviewed temple profiles; sample search works by temple, place, category and region without location permission.
