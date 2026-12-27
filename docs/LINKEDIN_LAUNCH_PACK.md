@@ -1,46 +1,49 @@
 # Temple Storytelling Companion — LinkedIn launch pack
 
-Use the project update only after the draft PR has been reviewed and the branch state is accurately described. Do not claim a production launch, temple partnership, validated user demand or completed audio feature.
+Use the post only after checking the latest integrated branch and running the app. The current product is a working research-preview slice, not a public launch. Do not claim temple partnerships, approved content, validated demand or measured visitor outcomes.
 
 ## Post 1 — Building in public
 
-I've been exploring a question: when someone visits a temple, how easily can they understand the history, traditions, architecture and stories behind that place—in a language they are comfortable with?
+What if a temple visit could become an opportunity to understand the stories, history and traditions behind that place—in a language a visitor can follow?
 
 That question led me to build the Temple Storytelling Companion.
 
-The idea is an India-focused, temple-specific storytelling experience: short connected chapters, multilingual content and audio narration, designed to help people prepare before a visit and revisit what they learned afterwards. Respect for worship and each temple's rules is a product requirement—not an afterthought.
+The product is an India-focused, temple-specific storytelling experience. The current working slice includes:
+- Searchable sample temple journeys across Home and Explore.
+- Three source-linked Kashi research-preview chapters, with claim context and source references.
+- A 12-language interface foundation, with a separate story-language selector.
+- User-initiated device text-to-speech.
+- Saved temple stories and offline chapter text on the device.
 
-The first prototype work is underway:
-- A React Native app foundation.
-- Search across the current illustrative temple catalogue.
-- A chapter-reader preview that makes the editorial review status visible.
+One distinction matters: Kashi chapters are still research previews pending independent subject, cultural and language review. The interface supports 12 Indian languages, but current chapter drafts are available in English and Hindi; other translations remain pending. Device text-to-speech is not professionally recorded narration.
 
-An important distinction: the current temple records and chapter outlines are prototype structures, not verified or published temple content. The next work is source-backed research, expert review, language validation and a real reading/audio experience.
+I'm treating trust and temple etiquette as product requirements: no autoplay, no location requirement for manual reading, and no encouragement to use a phone where a temple restricts it.
 
-I'm now looking to learn from people working in cultural heritage, tourism, visitor experience and digital products. If you've worked on making cultural knowledge more accessible while preserving trust and context, I'd value a conversation.
+I'm looking to learn from people working in cultural heritage, tourism, visitor experience and digital products. What would a responsible one-temple pilot need?
 
-#ProductManagement #BuildingInPublic #CulturalHeritage #EdTech #UserExperience
+#ProductManagement #BuildingInPublic #CulturalHeritage #UserExperience #India
 
 ## Post 2 — Product thinking angle
 
-A storytelling product for a sacred place has a different success metric from a typical content app.
+A storytelling product for a sacred place should not optimise for screen time during worship.
 
-It should not optimise for screen time during worship or automatic audio starts. It should help someone understand a place, respect its rules, and return to the story when appropriate.
+It should help a visitor understand a place, respect its rules, and revisit the story when appropriate.
 
 For the Temple Storytelling Companion, I'm treating content trust as product infrastructure:
-- Documented history and traditional accounts must be clearly distinguished.
-- Claims need source provenance and review.
-- Language quality matters as much as translation coverage.
-- Visitors should remain in control of when audio starts.
+- Source links and claim context are visible.
+- Documented public records and religious traditions are distinguished.
+- UI language and story language are separate.
+- Missing translations are shown as pending rather than silently replaced.
+- Audio is started by the visitor; device text-to-speech is not misrepresented as recorded narration.
 
-The app is an early prototype, and these principles are guiding the next build and discovery work.
+The current Kashi chapters remain research previews. The next milestone is independent subject, cultural and language review—not simply adding more content.
 
-I'd welcome feedback from heritage researchers, temple/cultural institutions and visitor-experience teams.
+I'd welcome feedback from heritage researchers, cultural institutions and visitor-experience teams.
 
-#ProductThinking #TrustworthyAI #CulturalHeritage #ProductDesign
+#ProductThinking #CulturalHeritage #Trust #ProductDesign
 
 ## Before posting
-- Attach a real screenshot or short screen recording from the current branch only after running it locally.
-- Link the repository or draft PR only if it is appropriate for public sharing.
-- If the repository is private, do not publish a private link or expose source code.
-- Replace no statements with invented interviews, usage, partnerships or outcomes.
+- Capture a real screenshot or short recording from `work/temple-integrated-story-and-locales` only after running it on a device.
+- Show the research-preview notice and language availability accurately.
+- Do not claim approved Kashi content, temple permission, partnerships, completed interviews or pilot outcomes.
+- Do not expose private source code or credentials.
