@@ -7,7 +7,7 @@ import { temples } from "../../src/data/temples";
 export default function ExploreScreen() {
  return <ScrollView style={s.screen} contentContainerStyle={s.content}>
   <Text style={s.kicker}>A LAND OF LIVING STORIES</Text><Text style={s.title}>Explore India</Text><Text style={s.sub}>Travel through the stories, traditions and sacred places of India.</Text>
-  <View style={s.search}><Ionicons name="search" size={18} color={COLORS.muted}/><Text style={s.searchText}>Search temples, cities or regions</Text></View>
+  <Pressable accessibilityRole="button" accessibilityLabel="Search temples, cities or regions" onPress={() => router.push("/search")} style={s.search}><Ionicons name="search" size={18} color={COLORS.muted}/><Text style={s.searchText}>Search temples, cities or regions</Text></Pressable>
   <Text style={s.heading}>Choose a region</Text>
   {["North India","South India","East India","West India","Central India"].map((r,i)=><Pressable key={r} style={s.region}><View style={s.regionIcon}><Text>{["🏔️","🪷","🌿","🛕","🌄"][i]}</Text></View><View style={{flex:1}}><Text style={s.regionTitle}>{r}</Text><Text style={s.regionSub}>Explore temples and their stories</Text></View><Ionicons name="chevron-forward" size={18} color={COLORS.muted}/></Pressable>)}
   <Text style={s.heading}>Featured temple stories</Text>
