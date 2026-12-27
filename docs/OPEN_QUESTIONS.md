@@ -35,7 +35,7 @@
 
 ## Immediate actions
 - [ ] Interview first-time and repeat temple visitors.
-- [ ] Audit competitor apps hands-on.
+- [ ] Interview visitors about the information sources and workarounds they currently use.
 - [ ] Research Kashi Vishwanath with attributable sources.
 - [ ] Confirm applicable temple rules and permissions.
 - [ ] Draft and review one sample chapter.
