@@ -16,7 +16,7 @@ export default function HomeScreen() {
     <View style={s.hero}>
       <Image source={{uri: temples[0].image}} style={StyleSheet.absoluteFillObject} />
       <View style={s.heroShade}/>
-      <Pressable onPress={() => router.push("/temple/kashi")} style={s.heroContent}><Text style={s.heroTag}>A STORY TO BEGIN WITH</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable style={s.heroButton}><Text style={s.heroButtonText}>Explore the story</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
+      <View style={s.heroContent}><Text style={s.heroTag}>A STORY TO BEGIN WITH</Text><Text style={s.heroTitle}>The timeless{ "\n" }stories of Kashi</Text><Text style={s.heroSub}>Explore the history, faith and living traditions of the ancient city.</Text><Pressable accessibilityRole="button" onPress={() => router.push("/temple/kashi")} style={s.heroButton}><Text style={s.heroButtonText}>Explore the story</Text><Ionicons name="arrow-forward" size={16} color={COLORS.ink}/></Pressable></View>
     </View>
     <SectionTitle title="Continue your journey" action="See all"/>
     <View style={s.continueCard}><View style={s.playCircle}><Ionicons name="play" size={17} color={COLORS.card}/></View><View style={{flex:1}}><Text style={s.cardTitle}>The story of Mantralayam</Text><Text style={s.cardSub}>Chapter 2 · The life of the saint</Text><View style={s.progress}><View style={s.progressFill}/></View></View><Text style={s.duration}>06:24</Text></View>
