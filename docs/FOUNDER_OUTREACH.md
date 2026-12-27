@@ -25,3 +25,20 @@ Learn, do not pitch a partnership as already agreed. Ask about visitor needs, tr
 
 ## Follow-up discipline
 Send a thank-you and concise learning summary. Do not imply endorsement, permission or partnership without explicit written agreement.
+
+## Publicly identifiable people to research before outreach
+
+These are relevant learning targets, not claimed partners or endorsements. Personalize the message to their actual work and ask for insight, not access to confidential company information.
+
+| Person | Public role | Why the conversation may be relevant | Public source |
+|---|---|---|---|
+| Prashant Sachan | Founder & CEO, AppsForBharat | Experience building devotional technology, earning trust and working with temple ecosystems. Position this product as a distinct storytelling/heritage interpretation concept, not a puja-booking competitor pitch. | https://www.appsforbharat.com/en/about-us |
+| Varun Khona | Co-founder & CEO, Headout | Experience-led travel products, real-world visitor journeys and audio/guide experiences. Ask about visitor context and experience design, not a generic partnership. | https://live.skift.com/speaker/varun-khona/ |
+
+## Personalization angles
+
+**For Prashant Sachan:** "I noticed AppsForBharat's focus on understanding devotional users and building trust with temple ecosystems. My separate project explores source-linked temple storytelling and visitor understanding rather than online puja services. I'd value your perspective on editorial trust, temple permissions and what a responsible pilot should prove."
+
+**For Varun Khona:** "Headout's experience-led approach has influenced how I think about real-world storytelling. I'm prototyping a temple-specific, source-linked story journey that works before and after a visit and respects on-site restrictions. I'd value your advice on making a location-based experience useful without distracting from the place itself."
+
+Verify the person's current role and preferred contact route immediately before sending. Use a public LinkedIn profile or company channel; do not scrape personal contact details.
